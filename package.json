@@ -1,13 +1,16 @@
 {
 	"name": "good-dobble",
-	"version": "1.0.0",
+	"version": "0.3.0",
 	"private": true,
-	"description": "Добрый Доббль - Экологичная игра с байкальскими минералами",
+	"description": "Добрый Доббль «Байкал» — каталог игр Babr Games",
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview"
+	},
+	"dependencies": {
+		"babrs-ui": "github:Babrs/ui"
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^3.0.11",
