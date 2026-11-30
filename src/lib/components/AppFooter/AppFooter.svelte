@@ -11,13 +11,18 @@
 	/**
 	 * @typedef {Object} Props
 	 * @property {string} title - Название сайта/бренда
-	 * @property {string | string[]} [tagline] - Слоган (массив строк выводится в несколько строк)
+	 * @property {string | string[]} [tagline] - Слоган: всегда одна строка под названием (массив склеивается через пробел)
 	 * @property {Array<Link>} [links] - Ссылки футера
 	 * @property {string} [note] - Примечание
 	 */
 
 	/** @type {Props} */
 	let { title, tagline, links = [], note } = $props();
+
+	/** Слоган всегда выводится одной строкой: массив склеивается через пробел. */
+	const taglineLine = $derived(
+		Array.isArray(tagline) ? tagline.filter(Boolean).join(' ') : (tagline ?? '')
+	);
 </script>
 
 <footer class="app-footer">
@@ -26,10 +31,8 @@
 			<span class="app-footer__logo"><Logo size={30} /></span>
 			<p class="app-footer__brand-text">
 				<span class="app-footer__title">{title}</span>
-				{#if tagline}
-					{#each [tagline].flat() as line (line)}
-						<span class="app-footer__tagline">{line}</span>
-					{/each}
+				{#if taglineLine}
+					<span class="app-footer__tagline">{taglineLine}</span>
 				{/if}
 			</p>
 		</div>
@@ -105,6 +108,8 @@
 		color: var(--color-text-muted);
 		font-size: var(--font-size-xs);
 		letter-spacing: 0.02em;
+		/* Слоган — всегда одна строка под названием. */
+		white-space: nowrap;
 	}
 
 	.app-footer__nav {
