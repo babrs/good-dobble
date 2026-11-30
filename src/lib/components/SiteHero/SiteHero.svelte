@@ -28,6 +28,4 @@
 	} = $props();
 </script>
 
-<HeroBanner {backgroundImage} {titleImage} {titleAlt} {title} {subtitle} {size}>
-	<SiteMenu {items} variant="hero" label="Разделы сайта" />
-</HeroBanner>
+<HeroBanner {backgroundImage} {titleImage} {titleAlt} {title} {subtitle} {size} />
