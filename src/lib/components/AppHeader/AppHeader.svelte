@@ -5,10 +5,27 @@
 	import { page } from '$app/state';
 
 	/**
+	 * @typedef {Object} ContactLink
+	 * @property {string} label - Подпись канала связи
+	 * @property {string} value - Адрес/ник для отображения
+	 * @property {string} href - Ссылка (t.me, mailto, tel)
+	 * @property {boolean} [external] - Внешняя ссылка
+	 */
+
+	/**
+	 * @typedef {Object} NavPopover
+	 * @property {string} title - Заголовок поповера
+	 * @property {string} [note] - Пояснение под заголовком
+	 * @property {Array<ContactLink>} links - Каналы связи
+	 * @property {string} [footer] - Примечание внизу
+	 */
+
+	/**
 	 * @typedef {Object} NavItem
-	 * @property {string} href - Ссылка
+	 * @property {string} [href] - Ссылка
 	 * @property {string} label - Текст ссылки
 	 * @property {boolean} [current] - Текущая страница
+	 * @property {NavPopover} [popover] - Пункт-поповер вместо ссылки
 	 */
 
 	/**
@@ -23,6 +40,8 @@
 	let { brand = 'Babr Games', tagline, homeHref, navItems = [] } = $props();
 
 	let menuOpen = $state(false);
+	/** @type {string|null} */
+	let popoverOpen = $state(null);
 	let isFixed = $state(false);
 	let isRevealed = $state(false);
 	let isSolid = $state(false);
@@ -32,12 +51,32 @@
 
 	function toggleMenu() {
 		menuOpen = !menuOpen;
+		closePopover();
 	}
 
 	function closeMenu() {
 		menuOpen = false;
+		closePopover();
+	}
+
+	/** @param {string} label */
+	function togglePopover(label) {
+		popoverOpen = popoverOpen === label ? null : label;
+	}
+
+	function closePopover() {
+		popoverOpen = null;
+	}
+
+	/** @param {KeyboardEvent} event */
+	function onKeydown(event) {
+		if (event.key !== 'Escape') return;
+		closePopover();
+		closeMenu();
 	}
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <header
 	bind:clientHeight={headerHeight}
@@ -101,16 +140,67 @@
 			aria-label="Основная навигация"
 			{@attach outsideClick(closeMenu, { ignore: '.app-header__burger' })}
 		>
-			{#each navItems as item (item.href)}
-				<a
-					class="app-header__link"
-					class:app-header__link_current={item.current}
-					href={item.href}
-					aria-current={item.current ? 'page' : undefined}
-					onclick={closeMenu}
-				>
-					{item.label}
-				</a>
+			{#each navItems as item (item.href ?? item.label)}
+				{#if item.popover}
+					<div
+						class="app-header__popover-wrap"
+						{@attach outsideClick(closePopover, { ignore: '.app-header__popover-trigger' })}
+					>
+						<button
+							class="app-header__link app-header__popover-trigger"
+							class:app-header__link_current={popoverOpen === item.label}
+							type="button"
+							aria-haspopup="dialog"
+							aria-expanded={popoverOpen === item.label}
+							onclick={() => togglePopover(item.label)}
+						>
+							{item.label}
+							<span
+								class="app-header__caret"
+								class:app-header__caret_open={popoverOpen === item.label}
+								aria-hidden="true"
+							></span>
+						</button>
+
+						{#if popoverOpen === item.label}
+							<div class="app-header__popover" role="dialog" aria-label={item.label}>
+								<p class="app-header__popover-title">{item.popover.title}</p>
+								{#if item.popover.note}
+									<p class="app-header__popover-note">{item.popover.note}</p>
+								{/if}
+								<ul class="app-header__popover-list">
+									{#each item.popover.links as link (link.href)}
+										<li>
+											<a
+												class="app-header__popover-link"
+												href={link.href}
+												target={link.external ? '_blank' : undefined}
+												rel={link.external ? 'noopener noreferrer' : undefined}
+												onclick={closePopover}
+											>
+												<span class="app-header__popover-label">{link.label}</span>
+												<span class="app-header__popover-value">{link.value}</span>
+											</a>
+										</li>
+									{/each}
+								</ul>
+								{#if item.popover.footer}
+									<p class="app-header__popover-footer">{item.popover.footer}</p>
+								{/if}
+							</div>
+						{/if}
+					</div>
+				{:else}
+					<a
+						class="app-header__link"
+						class:app-header__link_current={item.current}
+						href={item.href}
+						aria-current={item.current ? 'page' : undefined}
+						onclick={closeMenu}
+					>
+						{item.label}
+					</a>
+				{/if}
 			{/each}
 		</nav>
 	</div>
@@ -130,8 +220,31 @@
 	aria-label="Мобильная навигация"
 >
 	<div class="app-header__nav-inner">
-		{#each navItems as item (item.href)}
+		{#each navItems as item (item.href ?? item.label)}
 			<div class="app-header__nav-item-group">
+				{#if item.popover}
+					<p class="app-header__drawer-title">{item.label}</p>
+					{#if item.popover.note}
+						<p class="app-header__drawer-note">{item.popover.note}</p>
+					{/if}
+					<div class="app-header__contacts">
+						{#each item.popover.links as link (link.href)}
+							<a
+								class="app-header__contact"
+								href={link.href}
+								target={link.external ? '_blank' : undefined}
+								rel={link.external ? 'noopener noreferrer' : undefined}
+								onclick={closeMenu}
+							>
+								<span class="app-header__contact-label">{link.label}</span>
+								<span class="app-header__contact-value">{link.value}</span>
+							</a>
+						{/each}
+					</div>
+					{#if item.popover.footer}
+						<p class="app-header__drawer-note">{item.popover.footer}</p>
+					{/if}
+				{:else}
 				<a
 					class="app-header__link"
 					class:app-header__link_current={item.current}
@@ -142,27 +255,27 @@
 					{item.label}
 				</a>
 
-				{#if item.href.includes('/dobble')}
+				{#if item.href?.includes('/baikal')}
 					<div class="app-header__subnav">
 						<a
 							class="app-header__sublink"
-							class:app-header__sublink_current={currentPath === `${base}/dobble/` || currentPath === `${base}/dobble`}
-							href="{base}/dobble/"
+							class:app-header__sublink_current={currentPath === `${base}/baikal/` || currentPath === `${base}/dobble`}
+							href="{base}/baikal/"
 							onclick={closeMenu}
 						>
 							Символы
 						</a>
 						<a
 							class="app-header__sublink"
-							class:app-header__sublink_current={currentPath.startsWith(`${base}/dobble/rules`)}
-							href="{base}/dobble/rules/"
+							class:app-header__sublink_current={currentPath.startsWith(`${base}/baikal/rules`)}
+							href="{base}/baikal/rules/"
 							onclick={closeMenu}
 						>
 							Правила
 						</a>
 					</div>
 				{/if}
-
+				{/if}
 			</div>
 		{/each}
 	</div>
@@ -322,6 +435,167 @@
 	.app-header:global([data-solid]) .app-header__link_current {
 		color: var(--color-primary);
 		background: var(--color-primary-glow);
+	}
+
+	/* ---------- Поповер «Контакты» ---------- */
+
+	.app-header__popover-wrap {
+		position: relative;
+		display: flex;
+		align-items: center;
+	}
+
+	.app-header__popover-trigger {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	.app-header__caret {
+		width: 0;
+		height: 0;
+		border-left: 4px solid transparent;
+		border-right: 4px solid transparent;
+		border-top: 5px solid currentColor;
+		opacity: 0.7;
+		transition: transform var(--duration-fast);
+	}
+
+	.app-header__caret_open {
+		transform: rotate(180deg);
+	}
+
+	.app-header__popover {
+		position: absolute;
+		top: calc(100% + 0.6rem);
+		right: 0;
+		z-index: 120;
+		display: grid;
+		gap: var(--space-sm);
+		width: min(21rem, calc(100vw - 2rem));
+		padding: var(--space-md);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+		color: var(--color-text);
+		box-shadow: var(--shadow-lg);
+		text-align: left;
+		animation: popover-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes popover-in {
+		from {
+			opacity: 0;
+			transform: translate3d(0, -6px, 0);
+		}
+
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+
+	.app-header__popover-title {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: var(--font-size-md);
+		font-weight: var(--font-weight-bold);
+		line-height: 1.2;
+	}
+
+	.app-header__popover-note,
+	.app-header__popover-footer {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-xs);
+		line-height: 1.45;
+	}
+
+	.app-header__popover-list {
+		display: grid;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.app-header__popover-link {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.55rem 0.7rem;
+		border-radius: var(--radius-sm);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: background-color var(--duration-fast), color var(--duration-fast);
+	}
+
+	.app-header__popover-link:hover {
+		background: var(--color-primary-glow);
+		color: var(--color-primary);
+	}
+
+	.app-header__popover-label {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-bold);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.app-header__popover-value {
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-bold);
+	}
+
+	.app-header__drawer-title {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-bold);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.app-header__drawer-note {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-xs);
+		line-height: 1.45;
+	}
+
+	.app-header__contacts {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.app-header__contact {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.6rem 0.75rem;
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-md);
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.app-header__contact-label {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-xs);
+		font-weight: var(--font-weight-bold);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	.app-header__contact-value {
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-bold);
 	}
 
 	.app-header__overlay {

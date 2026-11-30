@@ -13,8 +13,8 @@
 
 <HeroBanner backgroundImage={rules.heroImage} title="Добрый Доббль" titleImage="{base}/images/dobble/baikal/title-baikal.webp" titleAlt="Добрый Доббль Байкал" subtitle="Добрый Доббль">
 	<nav class="hero-menu" aria-label="Разделы Доброго Доббля">
-		<a class="hero-menu__item" href="{base}/dobble/">Символы</a>
-		<a class="hero-menu__item hero-menu__item_active" href="{base}/dobble/rules/">Правила</a>
+		<a class="hero-menu__item" href="{base}/baikal/">Символы</a>
+		<a class="hero-menu__item hero-menu__item_active" href="{base}/baikal/rules/">Правила</a>
 	</nav>
 </HeroBanner>
 

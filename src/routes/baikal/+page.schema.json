@@ -1,0 +1,34 @@
+{
+  "name": "BaikalSymbolsPage",
+  "type": "page",
+  "framework": "SvelteKit 2",
+  "svelteVersion": 5,
+  "route": "/baikal",
+  "description": "Добрый Доббль «Байкал»: сетка из 57 символов, открытие описания в галерее.",
+  "inputData": {
+    "properties": {
+      "game": {
+        "type": "object",
+        "required": [
+          "title",
+          "description",
+          "symbols"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "symbols": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "required": [
+      "game"
+    ]
+  }
+}

@@ -6,14 +6,28 @@
 	 * @property {string} [titleImage] - Изображение вместо видимого заголовка
 	 * @property {string} [titleAlt] - Альтернативный текст изображения заголовка
 	 * @property {string} [subtitle] - Подзаголовок под изображением
+	 * @property {'default'|'compact'} [size] - Высота баннера
 	 * @property {import('svelte').Snippet} [children] - Дополнительное содержимое под заголовком
 	 */
 
 	/** @type {Props} */
-	let { backgroundImage = '', title, titleImage = '', titleAlt = '', subtitle = '', children } = $props();
+	let {
+		backgroundImage = '',
+		title,
+		titleImage = '',
+		titleAlt = '',
+		subtitle = '',
+		size = 'default',
+		children
+	} = $props();
 </script>
 
-<section class="hero" aria-labelledby="hero-title" style:background-image={backgroundImage ? `url(${backgroundImage})` : undefined}>
+<section
+	class="hero"
+	class:hero_compact={size === 'compact'}
+	aria-labelledby="hero-title"
+	style:background-image={backgroundImage ? `url(${backgroundImage})` : undefined}
+>
 	<div class="hero__overlay"></div>
 	<div class="hero__content">
 		{#if titleImage}
@@ -36,6 +50,10 @@
 		min-height: min(70vh, 640px);
 		background: var(--color-bg-alt) center / cover no-repeat;
 		isolation: isolate;
+	}
+
+	.hero_compact {
+		min-height: min(46vh, 420px);
 	}
 
 	.hero__overlay {

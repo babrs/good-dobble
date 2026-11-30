@@ -31,8 +31,8 @@ async def main():
                 if console_errs:
                     errors.append(f"{tag} {route} console: {console_errs[:3]}")
                 print(f"[{tag}] {route:22} HTTP {status} | {title[:50]} | console_errs={len(console_errs)}")
-            # interaction test on dobble: open first symbol card -> gallery modal
-            await page.goto(f"{BASE}/dobble/", wait_until="networkidle")
+            # interaction test on baikal: open first symbol card -> gallery modal
+            await page.goto(f"{BASE}/baikal/", wait_until="networkidle")
             cards = page.locator("[class*='card-grid'] button, .card-grid__item, button:has(img)")
             try:
                 first = page.locator("button:has(img)").first

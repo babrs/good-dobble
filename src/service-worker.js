@@ -5,7 +5,7 @@ import { build, files, prerendered, version } from '$service-worker';
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 const CACHE = `good-dobble-${version}`;
 const BASE = self.location.pathname.split('/').slice(0, -1).join('/');
-const PAGES = ['', '/dobble/', '/dobble/rules/'].map(
+const PAGES = ['', '/baikal/', '/baikal/rules/', '/product/dobble-baikal/'].map(
 	(path) => `${BASE}${path || '/'}`
 );
 const PRECACHE = [...build, ...files, ...prerendered, ...PAGES];

@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { AppHeader } from '$lib/components';
 	import { AppFooter } from '$lib/components';
+	import { contacts } from '$lib/content';
 
 	let { children } = $props();
 
@@ -13,7 +14,12 @@
 	const path = $derived(page.url.pathname);
 	const navItems = $derived([
 		{ href: `${base}/`, label: 'Главная', current: path === `${base}/` },
-		{ href: `${base}/dobble/`, label: 'Добрый Доббль', current: path.startsWith(`${base}/dobble`) }
+		{
+			href: `${base}/baikal/`,
+			label: 'Добрый Доббль',
+			current: path.startsWith(`${base}/baikal`)
+		},
+		{ label: 'Контакты', popover: contacts }
 	]);
 </script>
 
@@ -31,6 +37,9 @@
 	title={brand}
 	{tagline}
 	links={[
-		{ href: `${base}/dobble/`, label: 'Добрый Доббль' }
+		{ href: `${base}/baikal/`, label: 'Добрый Доббль' },
+		{ href: `${base}/baikal/rules/`, label: 'Правила игры' },
+		{ href: `${base}/product/dobble-baikal/`, label: 'Купить' },
+		{ href: 'https://t.me/babr_games', label: 'Telegram', external: true }
 	]}
 />

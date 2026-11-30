@@ -26,4 +26,4 @@ npm run build    # статическая сборка в build/ (base = /good-d
 
 ## Публикация
 
-Workflow `.github/workflows/gh-pages.yml` собирает сайт и публикует его в ветку `gh-pages`.
+Workflow `.github/workflows/gh-pages.yml` запускается при каждом push в `main` (а также вручную через `workflow_dispatch`), собирает сайт и публикует его в ветку `gh-pages`.
