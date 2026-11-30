@@ -1,0 +1,17 @@
+{
+	"name": "good-dobble",
+	"short_name": "Добрый Доббль",
+	"description": "Экологичная игра с байкальскими минералами",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#0084d4",
+	"scope": "/",
+	"icons": [
+		{
+			"src": "/favicon.png",
+			"sizes": "32x32",
+			"type": "image/png"
+		}
+	]
+}
