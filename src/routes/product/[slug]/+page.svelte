@@ -119,10 +119,10 @@
 
 {#if relatedCards.length}
 	<section class="container related" aria-labelledby="related-title">
-		<header class="related__header">
+		<div class="related__header">
 			<h2 class="related__title" id="related-title">Другие выпуски</h2>
 			<p class="related__lead">Та же игра, другой минерал в крышке.</p>
-		</header>
+		</div>
 
 		<div class="related__grid">
 			{#each relatedCards as item, index (item.slug)}

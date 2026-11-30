@@ -42,7 +42,7 @@
 
 	<AppFooter
 		title={brand}
-		{tagline}
+		tagline={['настолки', 'из сибири']}
 		links={[
 			{ href: `${base}/#catalog`, label: 'Каталог' },
 			{ href: `${base}/baikal/`, label: 'Символы' },
@@ -56,9 +56,9 @@
 	:global(:root) {
 		/* Высота прозрачного хедера — по ней режется плашка и отступ контента. */
 		--header-height: 4.5rem;
-		/* Общая тёплая градиент-подложка: тёмная настолько, чтобы белый текст хедера
-		   оставался контрастным (≥ 4.5:1), но в терракотовой гамме акцента сайта. */
-		--gradient-dark: linear-gradient(160deg, #4f7b8d 0%, #45707f 55%, #39626f 100%);
+		/* Общая тёплая градиент-подложка в терракотовой гамме сайта: достаточно глубокая,
+		   чтобы белый текст хедера оставался контрастным (≥ 5.3:1 по WCAG AA). */
+		--gradient-dark: linear-gradient(160deg, #c8421b 0%, #b8391a 60%, #a83616 100%);
 	}
 
 	.site {
@@ -75,7 +75,7 @@
 		right: 0;
 		left: 0;
 		height: var(--header-height);
-		background-color: #45707f;
+		background-color: #b8391a;
 		/* Пустое место под будущий фон страницы: `--plate-image`. */
 		background-image: var(--plate-image, none), var(--gradient-dark);
 		background-position: center, center;

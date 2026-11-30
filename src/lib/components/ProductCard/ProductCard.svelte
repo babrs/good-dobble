@@ -19,6 +19,19 @@
 	const price = $derived(formatPrice(product));
 	const badgeText = $derived(product.badge ? productBadges[product.badge] : '');
 
+	/** @param {string} label */
+	const specValue = (label) => product.specs.find((spec) => spec.label === label)?.value ?? '';
+
+	/** Короткая строка характеристик: игроки и длительность партии. */
+	const meta = $derived(
+		[
+			specValue('Игроков') && `${specValue('Игроков')} игроков`,
+			specValue('Партия')
+		]
+			.filter(Boolean)
+			.join(' · ')
+	);
+
 	/** @param {MouseEvent} event */
 	function openFrom(event) {
 		// Ссылка остаётся рабочей: модальное окно перехватывает только обычный клик.
@@ -29,7 +42,12 @@
 </script>
 
 <article class="product-card" style:--card-accent={product.accent}>
-	<a class="product-card__media" href={href} onclick={openFrom} aria-label="Быстрый просмотр: {product.shortName}">
+	<a
+		class="product-card__media"
+		href={href}
+		onclick={openFrom}
+		aria-label="Быстрый просмотр: {product.shortName}"
+	>
 		<img
 			class="product-card__image"
 			src="{base}/{product.cover}"
@@ -42,30 +60,24 @@
 		{#if badgeText}
 			<span class="product-card__badge">{badgeText}</span>
 		{/if}
-		<span class="product-card__zoom">Быстрый просмотр</span>
 	</a>
 
-	<div class="product-card__content">
+	<div class="product-card__body">
 		<p class="product-card__mineral">{product.mineral}</p>
 		<h3 class="product-card__title">
-			<a class="product-card__title-link" href={href} onclick={openFrom}>
-				{product.name}
-			</a>
+			<a class="product-card__title-link" href={href} onclick={openFrom}>{product.shortName}</a>
 		</h3>
 		<p class="product-card__desc">{product.description}</p>
+		{#if meta}
+			<p class="product-card__meta">{meta}</p>
+		{/if}
+	</div>
 
-		<ul class="product-card__tags">
-			{#each product.specs.slice(0, 2) as spec (spec.label)}
-				<li class="product-card__tag">{spec.label}: {spec.value}</li>
-			{/each}
-		</ul>
-
-		<div class="product-card__footer">
-			<span class="product-card__price">{price}</span>
-			<button class="button button_primary button_sm" type="button" onclick={onopen}>
-				Подробнее
-			</button>
-		</div>
+	<div class="product-card__footer">
+		<span class="product-card__price">{price}</span>
+		<button class="button button_primary button_sm" type="button" onclick={onopen}>
+			Подробнее
+		</button>
 	</div>
 </article>
 
@@ -75,31 +87,34 @@
 		flex-direction: column;
 		overflow: hidden;
 		border: 1px solid var(--color-border);
-		border-radius: var(--radius-xl);
+		border-radius: var(--radius-card);
 		background: var(--color-surface);
 		box-shadow: var(--shadow-sm);
 		transition:
 			transform var(--duration-normal),
-			box-shadow var(--duration-normal);
+			box-shadow var(--duration-normal),
+			border-color var(--duration-normal);
 	}
 
 	.product-card:hover,
 	.product-card:focus-within {
-		transform: translateY(-4px);
+		transform: translateY(-3px);
+		border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
 		box-shadow: var(--shadow-md);
 	}
 
+	/* ---- Фото ---- */
 	.product-card__media {
 		position: relative;
 		display: block;
 		overflow: hidden;
 		aspect-ratio: 1 / 1;
 		background: var(--color-bg-alt);
-		border-bottom: 1px solid var(--color-border);
 		text-decoration: none;
 	}
 
 	.product-card__image {
+		display: block;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -107,62 +122,41 @@
 	}
 
 	.product-card:hover .product-card__image {
-		transform: scale(1.05);
+		transform: scale(1.04);
 	}
 
 	.product-card__badge {
 		position: absolute;
-		top: var(--space-sm);
-		left: var(--space-sm);
-		padding: 0.3rem 0.65rem;
-		border-radius: var(--radius-pill);
-		background: var(--card-accent, var(--color-primary));
-		color: #fff;
-		font-size: var(--font-size-xs);
+		top: 0.6rem;
+		left: 0.6rem;
+		padding: 0.25rem 0.55rem;
+		border-radius: var(--radius-sm, 0.35rem);
+		background: rgb(255 255 255 / 0.92);
+		color: var(--color-primary-strong);
+		font-size: 0.6875rem;
 		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.04em;
+		letter-spacing: 0.06em;
+		line-height: 1.2;
 		text-transform: uppercase;
+		backdrop-filter: blur(4px);
 	}
 
-	.product-card__zoom {
-		position: absolute;
-		left: 50%;
-		bottom: var(--space-md);
-		transform: translate(-50%, 0.5rem);
-		padding: 0.4rem 0.9rem;
-		border-radius: var(--radius-pill);
-		background: color-mix(in srgb, var(--color-text) 82%, transparent);
-		color: #fff;
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-bold);
-		white-space: nowrap;
-		opacity: 0;
-		pointer-events: none;
-		transition:
-			opacity var(--duration-normal),
-			transform var(--duration-normal);
-	}
-
-	.product-card:hover .product-card__zoom,
-	.product-card:focus-within .product-card__zoom {
-		opacity: 1;
-		transform: translate(-50%, 0);
-	}
-
-	.product-card__content {
+	/* ---- Текст ---- */
+	.product-card__body {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
-		padding: var(--space-md);
-		height: 100%;
+		gap: 0.4rem;
+		padding: var(--space-sm) var(--space-md) 0;
+		flex: 1 1 auto;
 	}
 
 	.product-card__mineral {
 		margin: 0;
-		color: var(--color-primary);
-		font-size: var(--font-size-xs);
+		color: var(--card-accent, var(--color-primary));
+		font-size: 0.6875rem;
 		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.08em;
+		letter-spacing: 0.09em;
+		line-height: 1.3;
 		text-transform: uppercase;
 	}
 
@@ -171,7 +165,8 @@
 		font-family: var(--font-display);
 		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-bold);
-		line-height: 1.25;
+		line-height: 1.2;
+		text-wrap: balance;
 	}
 
 	.product-card__title-link {
@@ -188,38 +183,35 @@
 		color: var(--color-text-muted);
 		font-size: var(--font-size-sm);
 		line-height: 1.5;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 
-	.product-card__tags {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.product-card__tag {
-		padding: 0.2rem 0.55rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-pill);
+	.product-card__meta {
+		margin-top: auto;
+		padding-top: var(--space-xs);
 		color: var(--color-text-muted);
-		font-size: var(--font-size-xs);
+		font-size: var(--font-size-2xs);
+		letter-spacing: 0.01em;
 	}
 
+	/* ---- Цена и кнопка ---- */
 	.product-card__footer {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--space-sm);
-		margin-top: auto;
-		padding-top: var(--space-sm);
+		padding: var(--space-sm) var(--space-md) var(--space-md);
 	}
 
 	.product-card__price {
 		font-family: var(--font-display);
 		font-size: var(--font-size-lg);
 		font-weight: var(--font-weight-black);
+		line-height: 1;
 		white-space: nowrap;
 	}
 </style>

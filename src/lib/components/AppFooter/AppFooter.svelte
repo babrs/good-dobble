@@ -1,4 +1,6 @@
 <script>
+	import Logo from '../Logo/Logo.svelte';
+
 	/**
 	 * @typedef {Object} Link
 	 * @property {string} href - Ссылка
@@ -9,7 +11,7 @@
 	/**
 	 * @typedef {Object} Props
 	 * @property {string} title - Название сайта/бренда
-	 * @property {string} [tagline] - Слоган
+	 * @property {string | string[]} [tagline] - Слоган (массив строк выводится в несколько строк)
 	 * @property {Array<Link>} [links] - Ссылки футера
 	 * @property {string} [note] - Примечание
 	 */
@@ -20,12 +22,17 @@
 
 <footer class="app-footer">
 	<div class="container app-footer__inner">
-		<p class="app-footer__brand">
-			<span class="app-footer__title">{title}</span>
-			{#if tagline}
-				<span class="app-footer__tagline">{tagline}</span>
-			{/if}
-		</p>
+		<div class="app-footer__brand">
+			<span class="app-footer__logo"><Logo size={26} /></span>
+			<p class="app-footer__brand-text">
+				<span class="app-footer__title">{title}</span>
+				{#if tagline}
+					{#each [tagline].flat() as line (line)}
+						<span class="app-footer__tagline">{line}</span>
+					{/each}
+				{/if}
+			</p>
+		</div>
 
 		{#if links.length > 0}
 			<nav class="app-footer__nav" aria-label="Ссылки в подвале">
@@ -64,13 +71,33 @@
 		text-align: center;
 	}
 
+	/* Логотип слева от названия, название и слоган — двумя строками. */
 	.app-footer__brand {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
+		align-items: center;
 		justify-content: center;
-		gap: var(--space-2xs);
+		gap: var(--space-xs);
+	}
+
+	.app-footer__brand {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-xs);
+	}
+
+	.app-footer__logo {
+		display: flex;
+		color: var(--color-primary);
+	}
+
+	.app-footer__brand-text {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1px;
 		margin: 0;
+		line-height: 1.2;
 	}
 
 	.app-footer__title {
@@ -81,12 +108,10 @@
 	}
 
 	.app-footer__tagline {
+		display: block;
 		color: var(--color-text-muted);
 		font-size: var(--font-size-2xs);
-	}
-
-	.app-footer__tagline::before {
-		content: '· ';
+		letter-spacing: 0.02em;
 	}
 
 	.app-footer__nav {
@@ -128,7 +153,6 @@
 		}
 
 		.app-footer__brand {
-			flex-wrap: nowrap;
 			justify-content: flex-start;
 			white-space: nowrap;
 		}
