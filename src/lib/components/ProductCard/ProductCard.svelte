@@ -4,16 +4,16 @@
 
 	/**
 	 * Карточка товара в каталоге на главной.
-	 * Клик по карточке открывает модальное окно предпросмотра (onopen),
-	 * а ссылка на страницу товара остаётся настоящей — для поиска и без JS.
+	 * Вся карточка — одна ссылка на страницу выпуска: модального окна больше нет,
+	 * товар открывается только на собственной странице.
 	 *
 	 * @typedef {Object} Props
 	 * @property {Object} product
-	 * @property {() => void} onopen
+	 * @property {string} [headingLevel] - Не используется, оставлено для совместимости
 	 */
 
 	/** @type {Props} */
-	let { product, onopen } = $props();
+	let { product } = $props();
 
 	const href = $derived(`${base}/product/${product.slug}/`);
 	const price = $derived(formatPrice(product));
@@ -31,55 +31,38 @@
 			.filter(Boolean)
 			.join(' · ')
 	);
-
-	/** @param {MouseEvent} event */
-	function openFrom(event) {
-		// Ссылка остаётся рабочей: модальное окно перехватывает только обычный клик.
-		if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-		event.preventDefault();
-		onopen();
-	}
 </script>
 
-<article class="product-card" style:--card-accent={product.accent}>
-	<a
-		class="product-card__media"
-		href={href}
-		onclick={openFrom}
-		aria-label="Быстрый просмотр: {product.shortName}"
-	>
+<a class="product-card" href={href} style:--card-accent={product.accent}>
+	<span class="product-card__media">
 		<img
 			class="product-card__image"
 			src="{base}/{product.cover}"
 			alt={product.gallery[0].alt}
 			loading="lazy"
 			decoding="async"
-			width="800"
+			width="900"
 			height="1200"
 		/>
 		{#if badgeText}
 			<span class="product-card__badge">{badgeText}</span>
 		{/if}
-	</a>
+	</span>
 
-	<div class="product-card__body">
-		<p class="product-card__mineral">{product.mineral}</p>
-		<h3 class="product-card__title">
-			<a class="product-card__title-link" href={href} onclick={openFrom}>{product.shortName}</a>
-		</h3>
-		<p class="product-card__desc">{product.description}</p>
+	<span class="product-card__body">
+		<span class="product-card__mineral">{product.mineral}</span>
+		<span class="product-card__title">{product.shortName}</span>
+		<span class="product-card__desc">{product.description}</span>
 		{#if meta}
-			<p class="product-card__meta">{meta}</p>
+			<span class="product-card__meta">{meta}</span>
 		{/if}
-	</div>
+	</span>
 
-	<div class="product-card__footer">
+	<span class="product-card__footer">
 		<span class="product-card__price">{price}</span>
-		<button class="button button_primary button_sm" type="button" onclick={onopen}>
-			Подробнее
-		</button>
-	</div>
-</article>
+		<span class="product-card__more">Подробнее →</span>
+	</span>
+</a>
 
 <style>
 	.product-card {
@@ -90,6 +73,8 @@
 		border-radius: var(--radius-card);
 		background: var(--color-surface);
 		box-shadow: var(--shadow-sm);
+		color: inherit;
+		text-decoration: none;
 		transition:
 			transform var(--duration-normal),
 			box-shadow var(--duration-normal),
@@ -97,10 +82,15 @@
 	}
 
 	.product-card:hover,
-	.product-card:focus-within {
+	.product-card:focus-visible {
 		transform: translateY(-3px);
 		border-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-border));
 		box-shadow: var(--shadow-md);
+	}
+
+	.product-card:focus-visible {
+		outline: 2px solid var(--color-primary);
+		outline-offset: 3px;
 	}
 
 	/* ---- Фото ---- */
@@ -108,10 +98,9 @@
 		position: relative;
 		display: block;
 		overflow: hidden;
-		/* Вертикальный кадр 2:3 — единый формат всех фотографий выпусков. */
-		aspect-ratio: 2 / 3;
+		/* Вертикальный кадр 3:4 — единый формат всех фотографий выпусков. */
+		aspect-ratio: 3 / 4;
 		background: var(--color-bg-alt);
-		text-decoration: none;
 	}
 
 	.product-card__image {
@@ -152,7 +141,6 @@
 	}
 
 	.product-card__mineral {
-		margin: 0;
 		color: var(--card-accent, var(--color-primary));
 		font-size: 0.6875rem;
 		font-weight: var(--font-weight-bold);
@@ -162,7 +150,6 @@
 	}
 
 	.product-card__title {
-		margin: 0;
 		font-family: var(--font-display);
 		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-bold);
@@ -170,17 +157,11 @@
 		text-wrap: balance;
 	}
 
-	.product-card__title-link {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.product-card__title-link:hover {
+	.product-card:hover .product-card__title {
 		color: var(--color-primary);
 	}
 
 	.product-card__desc {
-		margin: 0;
 		color: var(--color-text-muted);
 		font-size: var(--font-size-sm);
 		line-height: 1.5;
@@ -199,7 +180,7 @@
 		letter-spacing: 0.01em;
 	}
 
-	/* ---- Цена и кнопка ---- */
+	/* ---- Цена и переход ---- */
 	.product-card__footer {
 		display: flex;
 		align-items: center;
@@ -214,5 +195,16 @@
 		font-weight: var(--font-weight-black);
 		line-height: 1;
 		white-space: nowrap;
+	}
+
+	.product-card__more {
+		color: var(--color-primary);
+		font-size: var(--font-size-sm);
+		font-weight: var(--font-weight-bold);
+		white-space: nowrap;
+	}
+
+	.product-card:hover .product-card__more {
+		text-decoration: underline;
 	}
 </style>

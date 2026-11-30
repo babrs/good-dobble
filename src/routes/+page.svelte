@@ -1,26 +1,13 @@
 <script>
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import { SiteHero, ProductCard, ProductPreviewModal } from '$lib/components';
+	import { SiteHero, ProductCard } from '$lib/components';
 	import { buildSiteNav, markActive } from '$lib/content/siteNav/index.js';
 
 	let { data } = $props();
 
 	const products = $derived(data.products);
 	const items = $derived(markActive(buildSiteNav(base), page.url.pathname, base));
-
-	/** @type {number|null} */
-	let preview = $state(null);
-	const activeProduct = $derived(preview === null ? null : products[preview]);
-
-	/** @param {number} index */
-	function open(index) {
-		preview = index;
-	}
-
-	function close() {
-		preview = null;
-	}
 </script>
 
 <SiteHero
@@ -44,16 +31,12 @@
 		</div>
 
 		<div class="product-grid">
-			{#each products as product, index (product.slug)}
-				<ProductCard {product} onopen={() => open(index)} />
+			{#each products as product (product.slug)}
+				<ProductCard {product} />
 			{/each}
 		</div>
 	</section>
 </div>
-
-{#if activeProduct}
-	<ProductPreviewModal product={activeProduct} onclose={close} />
-{/if}
 
 <style>
 	.storefront {

@@ -1,6 +1,6 @@
 <script>
 	import { base } from '$app/paths';
-	import { ProductGallery, ProductCard } from '$lib/components';
+	import { ProductGallery, RelatedCarousel } from '$lib/components';
 	import { contacts, formatPrice } from '$lib/content/index.js';
 
 	let { data } = $props();
@@ -16,8 +16,15 @@
 		product.gallery.map((image) => ({ src: `${base}/${image.src}`, alt: image.alt }))
 	);
 
-	const relatedCards = $derived(
-		related.map((item) => ({ ...item, cover: `${base}/${item.cover}`, gallery: item.gallery }))
+	const relatedItems = $derived(
+		related.map((item) => ({
+			slug: item.slug,
+			href: `${base}/product/${item.slug}/`,
+			cover: `${base}/${item.cover}`,
+			alt: item.gallery[0].alt,
+			name: item.shortName,
+			price: formatPrice(item)
+		}))
 	);
 
 	const orderText = $derived(
@@ -118,30 +125,14 @@
 	</div>
 </section>
 
-{#if relatedCards.length}
+{#if relatedItems.length}
 	<section class="container related" aria-labelledby="related-title">
 		<div class="related__header">
 			<h2 class="related__title" id="related-title">Другие выпуски</h2>
 			<p class="related__lead">Та же игра, другой минерал в крышке.</p>
 		</div>
 
-		<div class="related__grid">
-			{#each relatedCards as item, index (item.slug)}
-				<a class="related__card" href="{base}/product/{item.slug}/">
-					<img
-						class="related__image"
-						src={item.cover}
-						alt={item.gallery[0].alt}
-						loading="lazy"
-						decoding="async"
-						width="800"
-						height="1200"
-					/>
-					<span class="related__name">{item.shortName}</span>
-					<span class="related__price">{formatPrice(item)}</span>
-				</a>
-			{/each}
-		</div>
+		<RelatedCarousel items={relatedItems} label="Другие выпуски «Доброго Доббля»" />
 	</section>
 {/if}
 
@@ -163,6 +154,21 @@
 </section>
 
 <style>
+	/* Единые поля страницы: не зависят от --container-pad библиотеки, поэтому текст не прилипает к краям. */
+	.crumbs,
+	.product,
+	.story,
+	.details,
+	.related,
+	.order {
+		--page-pad: clamp(1.25rem, 4.5vw, 2rem);
+		box-sizing: border-box;
+		width: 100%;
+		max-width: var(--container-max, 72rem);
+		margin-inline: auto;
+		padding-inline: var(--page-pad);
+	}
+
 	.crumbs {
 		display: flex;
 		align-items: center;
@@ -445,6 +451,7 @@
 
 	.related {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-lg);
 		padding-block: var(--space-xl);
 		border-top: 1px solid var(--color-border);
@@ -461,49 +468,6 @@
 		font-size: var(--font-size-sm);
 	}
 
-	.related__grid {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-md);
-	}
-
-	.related__card {
-		display: grid;
-		gap: 0.35rem;
-		padding: var(--space-sm);
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-lg);
-		background: var(--color-surface);
-		color: inherit;
-		text-decoration: none;
-		transition:
-			transform var(--duration-normal),
-			box-shadow var(--duration-normal);
-	}
-
-	.related__card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-md);
-	}
-
-	.related__image {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 2 / 3;
-		object-fit: cover;
-		border-radius: var(--radius-md);
-	}
-
-	.related__name {
-		font-family: var(--font-display);
-		font-size: var(--font-size-md);
-		font-weight: var(--font-weight-bold);
-	}
-
-	.related__price {
-		color: var(--color-text-muted);
-		font-size: var(--font-size-sm);
-	}
 
 	.order {
 		padding-block: var(--space-xl) var(--space-2xl);
@@ -547,19 +511,13 @@
 
 		.product__gallery {
 			position: static;
+			/* На планшете колонка одна: не растягиваем фото на всю ширину экрана. */
+			width: 100%;
+			max-width: 28rem;
+			margin-inline: auto;
 		}
 
 		.details {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.related__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 640px) {
-		.related__grid {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
@@ -572,22 +530,24 @@
 		}
 
 		.product {
-			width: auto;
-			margin-inline: calc(var(--container-pad) * -1);
-			gap: 0;
+			gap: var(--space-md);
 			padding-block: 0 var(--space-lg);
 		}
 
+		/* Hero-фото выходит на всю ширину экрана, остальной контент остаётся в сетке контейнера. */
 		.product__gallery {
 			gap: 0;
+			width: auto;
+			max-width: none;
+			margin-inline: calc(var(--page-pad) * -1);
 		}
 
 		.product__trust {
-			padding: var(--space-md) var(--container-pad) 0;
+			padding: var(--space-md) var(--page-pad) 0;
 		}
 
 		.product__info {
-			padding: var(--space-lg) var(--container-pad) 0;
+			padding-top: var(--space-lg);
 		}
 	}
 </style>

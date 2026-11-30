@@ -55,16 +55,20 @@
 			alt={current.alt}
 			loading="eager"
 			decoding="async"
-			width="800"
+			width="900"
 			height="1200"
 		/>
 
 		{#if total > 1}
 			<button class="gallery__nav gallery__nav_prev" type="button" aria-label="Предыдущее фото" onclick={() => move(-1)}>
-				‹
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
 			</button>
 			<button class="gallery__nav gallery__nav_next" type="button" aria-label="Следующее фото" onclick={() => move(1)}>
-				›
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+					<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
 			</button>
 			<p class="gallery__counter" aria-live="polite">{active + 1} / {total}</p>
 		{/if}
@@ -109,46 +113,57 @@
 		touch-action: pan-y;
 	}
 
-	/* Все фотографии товара сведены к вертикальному кадру 2:3 — сетка и миниатюры не «прыгают». */
+	/* Все фотографии товара сведены к вертикальному кадру 3:4 — сетка и миниатюры не «прыгают». */
 	.gallery__image {
 		display: block;
 		width: 100%;
-		/* height в разметке нужен как подсказка для браузера, но размер задаёт кадр 2:3. */
+		/* height в разметке нужен как подсказка для браузера, но размер задаёт кадр 3:4. */
 		height: auto;
-		aspect-ratio: 2 / 3;
+		aspect-ratio: 3 / 4;
 		object-fit: cover;
 	}
 
+	/* Стрелки листания: без подложки и рамки, только полупрозрачный шеврон. */
 	.gallery__nav {
 		position: absolute;
 		top: 50%;
 		transform: translateY(-50%);
-		width: 2.75rem;
-		height: 2.75rem;
-		border: 1px solid var(--color-border);
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		padding: 0;
+		border: 0;
 		border-radius: 50%;
-		background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+		background: none;
 		color: var(--color-text);
-		font-size: 1.5rem;
-		line-height: 1;
+		opacity: 0.45;
 		cursor: pointer;
-		backdrop-filter: blur(6px);
-		transition:
-			background var(--duration-fast, 120ms),
-			color var(--duration-fast, 120ms);
+		transition: opacity var(--duration-fast, 120ms);
 	}
 
-	.gallery__nav:hover {
-		background: var(--color-surface);
-		color: var(--color-primary);
+	.gallery__nav svg {
+		width: 2rem;
+		height: 2rem;
+		filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.18));
+	}
+
+	.gallery__nav:hover,
+	.gallery__nav:focus-visible {
+		opacity: 0.9;
+	}
+
+	.gallery__nav:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: -4px;
 	}
 
 	.gallery__nav_prev {
-		left: var(--space-sm);
+		left: 0.15rem;
 	}
 
 	.gallery__nav_next {
-		right: var(--space-sm);
+		right: 0.15rem;
 	}
 
 	.gallery__counter {
@@ -156,14 +171,16 @@
 		right: var(--space-sm);
 		bottom: var(--space-sm);
 		margin: 0;
-		padding: 0.25rem 0.6rem;
+		padding: 0.2rem 0.55rem;
 		border-radius: var(--radius-pill);
-		background: color-mix(in srgb, var(--color-text) 70%, transparent);
+		background: color-mix(in srgb, var(--color-text) 45%, transparent);
 		color: #fff;
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-bold);
+		backdrop-filter: blur(4px);
 	}
 
+	/* Миниатюры: квадратные, без подложки и рамки вокруг изображения. */
 	.gallery__thumbs {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -173,30 +190,30 @@
 	.gallery__thumb {
 		padding: 0;
 		overflow: hidden;
-		border: 2px solid transparent;
+		border: 0;
 		border-radius: var(--radius-md);
 		background: none;
 		cursor: pointer;
-		opacity: 0.6;
-		transition:
-			opacity var(--duration-fast, 120ms),
-			border-color var(--duration-fast, 120ms);
+		opacity: 0.55;
+		transition: opacity var(--duration-fast, 120ms);
 	}
 
 	.gallery__thumb img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 2 / 3;
+		aspect-ratio: 1 / 1;
 		object-fit: cover;
 	}
 
 	.gallery__thumb:hover,
-	.gallery__thumb_active {
-		opacity: 1;
+	.gallery__thumb:focus-visible {
+		opacity: 0.85;
 	}
 
+	/* Активная миниатюра — обводка кольцом, сетка не сдвигается. */
 	.gallery__thumb_active {
-		border-color: var(--color-primary);
+		opacity: 1;
+		box-shadow: 0 0 0 2px var(--color-primary);
 	}
 
 	.gallery__caption {
@@ -207,9 +224,13 @@
 
 	@media (max-width: 640px) {
 		.gallery__nav {
-			width: 2.25rem;
-			height: 2.25rem;
-			font-size: 1.25rem;
+			width: 2.5rem;
+			height: 2.5rem;
+		}
+
+		.gallery__nav svg {
+			width: 1.75rem;
+			height: 1.75rem;
 		}
 	}
 
@@ -220,17 +241,19 @@
 			display: block;
 		}
 
+		/* Главное фото на всю ширину, пропорция 3:4 — без обрезки под экран. */
 		.gallery_hero .gallery__stage {
 			border: 0;
 			border-radius: 0;
 			background: var(--color-text);
-			height: 100svh;
-			min-height: 32rem;
+			height: auto;
+			aspect-ratio: 3 / 4;
 		}
 
 		.gallery_hero .gallery__image {
 			height: 100%;
-			aspect-ratio: auto;
+			aspect-ratio: 3 / 4;
+			object-fit: cover;
 			object-position: center;
 		}
 
@@ -245,28 +268,49 @@
 			pointer-events: none;
 		}
 
+		/* Миниатюры прямо поверх фото, без подложки — только тень для читаемости. */
 		.gallery_hero .gallery__thumbs {
 			position: absolute;
-			right: var(--container-pad);
+			right: var(--page-pad, 1rem);
 			bottom: var(--space-md);
-			left: var(--container-pad);
+			left: var(--page-pad, 1rem);
 			z-index: 2;
 			grid-template-columns: repeat(4, minmax(0, 3.25rem));
 			justify-content: center;
-			padding: 0.35rem;
-			border-radius: var(--radius-lg);
-			background: rgb(8 20 26 / 0.35);
-			backdrop-filter: blur(8px);
+			padding: 0;
+			border: 0;
+			background: none;
+			backdrop-filter: none;
 		}
 
-		.gallery_hero .gallery__nav,
-		.gallery_hero .gallery__counter {
-			z-index: 2;
+		.gallery_hero .gallery__thumb {
+			border-radius: var(--radius-sm, 0.35rem);
+			opacity: 0.7;
+			filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.45));
+		}
+
+		.gallery_hero .gallery__thumb_active {
+			opacity: 1;
+		}
+
+		.gallery_hero .gallery__thumb_active {
+			box-shadow: 0 0 0 2px #fff;
 		}
 
 		.gallery_hero .gallery__nav {
-			border-color: rgb(255 255 255 / 0.35);
+			z-index: 2;
 			color: #fff;
+			opacity: 0.6;
+		}
+
+		.gallery_hero .gallery__nav:hover,
+		.gallery_hero .gallery__nav:focus-visible {
+			opacity: 1;
+		}
+
+		/* На весь экран счётчик не нужен: миниатюры и так показывают, где мы. */
+		.gallery_hero .gallery__counter {
+			display: none;
 		}
 	}
 </style>

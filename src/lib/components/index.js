@@ -6,7 +6,7 @@ export { default as HeroBanner } from './HeroBanner/index.js';
 export { default as Logo } from './Logo/index.js';
 export { default as ProductCard } from './ProductCard/index.js';
 export { default as ProductGallery } from './ProductGallery/index.js';
-export { default as ProductPreviewModal } from './ProductPreviewModal/index.js';
+export { default as RelatedCarousel } from './RelatedCarousel/index.js';
 export { default as SeoHead } from './SeoHead/index.js';
 export { default as SiteHero } from './SiteHero/index.js';
 export { default as SiteMenu } from './SiteMenu/index.js';
