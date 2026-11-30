@@ -1,6 +1,5 @@
 <script>
 	import { base } from '$app/paths';
-	import { Button } from 'babrs-ui';
 	import { HeroBanner } from '$lib/components';
 	import { contacts } from '$lib/content';
 
@@ -59,8 +58,8 @@
 		</div>
 
 		<div class="product__actions">
-			<Button href={telegram.href} variant="primary">Заказать в Telegram</Button>
-			<Button href={product.rulesHref} variant="secondary">Правила игры</Button>
+			<a class="button button_primary" href={telegram.href}>Заказать в Telegram</a>
+			<a class="button button_outline" href={product.rulesHref}>Правила игры</a>
 		</div>
 
 		<ul class="product__features">
@@ -125,8 +124,8 @@
 			ссылку на оплату. Отправляем по России, по Иркутску можно забрать лично.
 		</p>
 		<div class="order__actions">
-			<Button href={telegram.href} variant="primary">Telegram {telegram.value}</Button>
-			<Button href={email.href} variant="secondary">{email.value}</Button>
+			<a class="button button_primary" href={telegram.href}>Telegram {telegram.value}</a>
+			<a class="button button_outline" href={email.href}>{email.value}</a>
 		</div>
 		<p class="order__note">{contacts.footer}</p>
 	</div>

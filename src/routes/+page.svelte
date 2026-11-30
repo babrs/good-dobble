@@ -1,6 +1,5 @@
 <script>
 	import { base } from '$app/paths';
-	import { Button } from 'babrs-ui';
 	import { HeroBanner } from '$lib/components';
 	import { goodDobbleCatalog } from '$lib/content';
 
@@ -78,7 +77,7 @@
 
 						<div class="product-card__footer">
 							<span class="product-card__price">{price(card.price)}</span>
-							<Button href={productHref} variant="primary">Подробнее</Button>
+							<a class="button button_primary button_sm" href={productHref}>Подробнее</a>
 						</div>
 
 						<a class="product-card__link" href={rulesHref}>Правила игры →</a>
