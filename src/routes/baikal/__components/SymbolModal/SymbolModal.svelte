@@ -74,7 +74,7 @@
 
 		{#key index}
 			<div class="symbol-modal__stage symbol-modal__stage_{direction}">
-				<div class="symbol-modal__image" {@attach pullDirection(handleGesture, { threshold: 15 })}>
+				<div class="symbol-modal__image" {@attach pullDirection({ onswipe: handleGesture, threshold: 18 })}>
 					<img
 						src={symbol.image}
 						alt={`${symbol.title}: символ игры Добрый Доббль «Байкал»`}

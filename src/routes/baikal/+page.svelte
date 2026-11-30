@@ -7,6 +7,24 @@
 	const game = $derived(data.game);
 
 	let openIndex = $state(null);
+
+	/** Время последнего свайпа: клик, прилетевший следом за жестом, не должен перебивать выбор. */
+	let swipeAt = $state(0);
+
+	const total = $derived(game.symbols.length);
+
+	/** @param {number} index */
+	function open(index) {
+		if (Date.now() - swipeAt < 400) return;
+		openIndex = index;
+	}
+
+	/** @param {number} index @param {'left' | 'right'} direction */
+	function swipe(index, direction) {
+		swipeAt = Date.now();
+		const step = direction === 'left' ? 1 : -1;
+		openIndex = (index + step + total) % total;
+	}
 </script>
 
 <section class="container section" aria-labelledby="symbols-title">
@@ -18,9 +36,9 @@
 		</p>
 	</div>
 
-	<CardGrid items={game.symbols} label="Символы игры Добрый Доббль «Байкал»" onopen={(index) => (openIndex = index)}>
-		{#snippet item(symbol)}
-			<SymbolPreview {symbol} />
+	<CardGrid items={game.symbols} label="Символы игры Добрый Доббль «Байкал»" onopen={open}>
+		{#snippet item(symbol, index)}
+			<SymbolPreview {symbol} onswipe={(direction) => swipe(index, direction)} />
 		{/snippet}
 	</CardGrid>
 </section>

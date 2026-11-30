@@ -1,5 +1,6 @@
 <script>
 	import { base } from '$app/paths';
+	import { pullDirection } from 'babrs-ui';
 	import { formatPrice, productBadges } from '$lib/content/baikalProducts/index.js';
 
 	/**
@@ -67,6 +68,13 @@
 	function select(index) {
 		active = index;
 	}
+
+	/** @param {{ direction: string, axis: string }} gesture */
+	function handleGesture({ direction, axis }) {
+		if (axis !== 'x' || product.gallery.length < 2) return;
+		const step = direction === 'left' ? 1 : -1;
+		active = (active + step + product.gallery.length) % product.gallery.length;
+	}
 </script>
 
 <svelte:window onkeydown={onKeydown} />
@@ -88,7 +96,10 @@
 			×
 		</button>
 
-		<div class="preview__media">
+		<div
+			class="preview__media"
+			{@attach pullDirection({ onswipe: handleGesture, threshold: 36, preventScroll: false, touchAction: 'pan-y' })}
+		>
 			<img
 				class="preview__image"
 				src="{base}/{product.gallery[active].src}"
@@ -204,7 +215,8 @@
 
 	.preview__image {
 		width: 100%;
-		aspect-ratio: 1 / 1;
+		height: auto;
+		aspect-ratio: 2 / 3;
 		object-fit: cover;
 		border-radius: var(--radius-lg);
 		background: var(--color-bg-alt);
@@ -232,7 +244,7 @@
 	.preview__thumb img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 2 / 3;
 		object-fit: cover;
 	}
 

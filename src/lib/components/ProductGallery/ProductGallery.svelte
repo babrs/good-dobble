@@ -1,4 +1,6 @@
 <script>
+	import { pullDirection } from 'babrs-ui';
+
 	/**
 	 * Карусель фотографий товара: стрелки, миниатюры, свайп и клавиши со стрелками.
 	 *
@@ -6,13 +8,13 @@
 	 * @property {Array<{src: string, alt: string}>} images
 	 * @property {string} [caption]
 	 * @property {string} [label] - aria-label карусели
+	 * @property {boolean} [hero] - На узких экранах разворачивать фото на всю высоту экрана
 	 */
 
 	/** @type {Props} */
-	let { images = [], caption = '', label = 'Фотографии товара' } = $props();
+	let { images = [], caption = '', label = 'Фотографии товара', hero = false } = $props();
 
 	let active = $state(0);
-	let touchStartX = $state(0);
 
 	const total = $derived(images.length);
 	const current = $derived(images[active] ?? images[0]);
@@ -35,36 +37,26 @@
 		}
 	}
 
-	/** @param {TouchEvent} event */
-	function onTouchStart(event) {
-		touchStartX = event.touches[0].clientX;
-	}
-
-	/** @param {TouchEvent} event */
-	function onTouchEnd(event) {
-		const delta = event.changedTouches[0].clientX - touchStartX;
-		if (Math.abs(delta) < 48) return;
-		move(delta < 0 ? 1 : -1);
+	/** @param {{ direction: string, axis: string }} gesture */
+	function handleGesture({ direction, axis }) {
+		if (axis !== 'x') return;
+		move(direction === 'left' ? 1 : -1);
 	}
 </script>
 
-<figure
-	class="gallery"
-	aria-label={label}
-	role="group"
-	onkeydown={onKeydown}
-	ontouchstart={onTouchStart}
-	ontouchend={onTouchEnd}
->
-	<div class="gallery__stage">
+<figure class="gallery" class:gallery_hero={hero} aria-label={label} role="group" onkeydown={onKeydown}>
+	<div
+		class="gallery__stage"
+		{@attach pullDirection({ onswipe: handleGesture, threshold: 36, preventScroll: false, touchAction: 'pan-y' })}
+	>
 		<img
 			class="gallery__image"
 			src={current.src}
 			alt={current.alt}
 			loading="eager"
 			decoding="async"
-			width="720"
-			height="720"
+			width="800"
+			height="1200"
 		/>
 
 		{#if total > 1}
@@ -117,10 +109,13 @@
 		touch-action: pan-y;
 	}
 
+	/* Все фотографии товара сведены к вертикальному кадру 2:3 — сетка и миниатюры не «прыгают». */
 	.gallery__image {
 		display: block;
 		width: 100%;
-		aspect-ratio: 1 / 1;
+		/* height в разметке нужен как подсказка для браузера, но размер задаёт кадр 2:3. */
+		height: auto;
+		aspect-ratio: 2 / 3;
 		object-fit: cover;
 	}
 
@@ -191,7 +186,7 @@
 	.gallery__thumb img {
 		display: block;
 		width: 100%;
-		aspect-ratio: 1 / 1;
+		aspect-ratio: 2 / 3;
 		object-fit: cover;
 	}
 
@@ -215,6 +210,63 @@
 			width: 2.25rem;
 			height: 2.25rem;
 			font-size: 1.25rem;
+		}
+	}
+
+	/* Мобильный hero: фото товара уходит под прозрачную шапку и занимает весь экран. */
+	@media (max-width: 767px) {
+		.gallery_hero {
+			position: relative;
+			display: block;
+		}
+
+		.gallery_hero .gallery__stage {
+			border: 0;
+			border-radius: 0;
+			background: var(--color-text);
+			height: 100svh;
+			min-height: 32rem;
+		}
+
+		.gallery_hero .gallery__image {
+			height: 100%;
+			aspect-ratio: auto;
+			object-position: center;
+		}
+
+		/* Затемнение под шапкой: белые надписи остаются читаемыми на светлых кадрах. */
+		.gallery_hero .gallery__stage::before {
+			content: '';
+			position: absolute;
+			inset: 0 0 auto;
+			z-index: 1;
+			height: 10rem;
+			background: linear-gradient(to bottom, rgb(8 20 26 / 0.55), transparent);
+			pointer-events: none;
+		}
+
+		.gallery_hero .gallery__thumbs {
+			position: absolute;
+			right: var(--container-pad);
+			bottom: var(--space-md);
+			left: var(--container-pad);
+			z-index: 2;
+			grid-template-columns: repeat(4, minmax(0, 3.25rem));
+			justify-content: center;
+			padding: 0.35rem;
+			border-radius: var(--radius-lg);
+			background: rgb(8 20 26 / 0.35);
+			backdrop-filter: blur(8px);
+		}
+
+		.gallery_hero .gallery__nav,
+		.gallery_hero .gallery__counter {
+			z-index: 2;
+		}
+
+		.gallery_hero .gallery__nav {
+			border-color: rgb(255 255 255 / 0.35);
+			color: #fff;
 		}
 	}
 </style>

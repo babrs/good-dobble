@@ -41,5 +41,5 @@ export function load({ params }) {
 		]
 	});
 
-	return { product, related, seo };
+	return { product, related, seo, mobileHero: true };
 }

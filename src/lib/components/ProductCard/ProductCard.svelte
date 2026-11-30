@@ -54,8 +54,8 @@
 			alt={product.gallery[0].alt}
 			loading="lazy"
 			decoding="async"
-			width="560"
-			height="560"
+			width="800"
+			height="1200"
 		/>
 		{#if badgeText}
 			<span class="product-card__badge">{badgeText}</span>
@@ -108,7 +108,8 @@
 		position: relative;
 		display: block;
 		overflow: hidden;
-		aspect-ratio: 1 / 1;
+		/* Вертикальный кадр 2:3 — единый формат всех фотографий выпусков. */
+		aspect-ratio: 2 / 3;
 		background: var(--color-bg-alt);
 		text-decoration: none;
 	}

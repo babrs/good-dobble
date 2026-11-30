@@ -15,6 +15,8 @@
 	const seo = $derived(page.data?.seo ?? null);
 	/** Страницы с hero-блоком сами дают тёмный фон под прозрачным хедером. */
 	const hasHero = $derived(page.data?.hasHero === true);
+	/** Страницы, где на телефоне контент начинается с фото на всю высоту экрана под прозрачной шапкой. */
+	const mobileHero = $derived(page.data?.mobileHero === true);
 </script>
 
 <svelte:head>
@@ -26,7 +28,7 @@
 <SeoHead {seo} />
 
 <!-- Обёртка на всю высоту экрана: подвал прилипает к низу, даже если контента мало. -->
-<div class="site">
+<div class="site" class:site_mobile-hero={mobileHero}>
 	{#if !hasHero}
 		<!-- Плашка на высоту хедера: прозрачный хедер получает тёмную подложку,
 		     и белые надписи остаются контрастными. Позже сюда встанет фоновое
@@ -42,7 +44,7 @@
 
 	<AppFooter
 		title={brand}
-		tagline={['настолки', 'из сибири']}
+		tagline={tagline}
 		links={[
 			{ href: `${base}/#catalog`, label: 'Каталог' },
 			{ href: `${base}/baikal/`, label: 'Символы' },
@@ -91,5 +93,16 @@
 
 	.site__main_below-plate {
 		padding-top: var(--header-height);
+	}
+
+	/* Мобильный hero: плашка под шапкой не нужна — её роль играет само фото. */
+	@media (max-width: 767px) {
+		.site_mobile-hero .site__header-plate {
+			display: none;
+		}
+
+		.site_mobile-hero .site__main_below-plate {
+			padding-top: 0;
+		}
 	}
 </style>

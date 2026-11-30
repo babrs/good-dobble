@@ -35,6 +35,7 @@
 <section class="container product" aria-labelledby="product-title">
 	<div class="product__gallery">
 		<ProductGallery
+			hero
 			images={gallery}
 			caption="Крышка залита эпоксидной смолой с натуральным минералом — каждая партия уникальна"
 			label="Фотографии товара «{product.shortName}»"
@@ -133,8 +134,8 @@
 						alt={item.gallery[0].alt}
 						loading="lazy"
 						decoding="async"
-						width="560"
-						height="560"
+						width="800"
+						height="1200"
 					/>
 					<span class="related__name">{item.shortName}</span>
 					<span class="related__price">{formatPrice(item)}</span>
@@ -487,7 +488,8 @@
 
 	.related__image {
 		width: 100%;
-		aspect-ratio: 1 / 1;
+		height: auto;
+		aspect-ratio: 2 / 3;
 		object-fit: cover;
 		border-radius: var(--radius-md);
 	}
@@ -559,6 +561,33 @@
 	@media (max-width: 640px) {
 		.related__grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Мобильный hero: фото выпуска открывает страницу и уходит под прозрачную шапку.
+	   Хлебные крошки на телефоне прячем — они бы наезжали на снимок. */
+	@media (max-width: 767px) {
+		.crumbs {
+			display: none;
+		}
+
+		.product {
+			width: auto;
+			margin-inline: calc(var(--container-pad) * -1);
+			gap: 0;
+			padding-block: 0 var(--space-lg);
+		}
+
+		.product__gallery {
+			gap: 0;
+		}
+
+		.product__trust {
+			padding: var(--space-md) var(--container-pad) 0;
+		}
+
+		.product__info {
+			padding: var(--space-lg) var(--container-pad) 0;
 		}
 	}
 </style>

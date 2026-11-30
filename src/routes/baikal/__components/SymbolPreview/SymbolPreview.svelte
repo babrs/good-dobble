@@ -1,4 +1,6 @@
 <script>
+	import { pullDirection } from 'babrs-ui';
+
 	/**
 	 * @typedef {Object} Symbol
 	 * @property {number} id - Номер символа
@@ -11,14 +13,30 @@
 	/**
 	 * @typedef {Object} Props
 	 * @property {Symbol} symbol - Символ игры
+	 * @property {(direction: 'left' | 'right') => void} [onswipe] - Горизонтальный свайп по картинке
 	 */
 
 	/** @type {Props} */
-	let { symbol } = $props();
+	let { symbol, onswipe } = $props();
+
+	/** @param {{ direction: string, axis: string }} gesture */
+	function handleGesture({ direction, axis }) {
+		if (axis !== 'x') return;
+		if (direction === 'left' || direction === 'right') onswipe?.(direction);
+	}
 </script>
 
 <article class="symbol">
-	<div class="symbol__media">
+	<div
+		class="symbol__media"
+		{@attach pullDirection({
+			onswipe: handleGesture,
+			threshold: 22,
+			preventScroll: false,
+			touchAction: 'pan-y',
+			ignore: '[data-pull-ignore]'
+		})}
+	>
 		<img
 			src={symbol.image}
 			alt={`${symbol.title}: символ игры Добрый Доббль «Байкал»`}
