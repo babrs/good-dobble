@@ -69,7 +69,7 @@
 
 <style>
 	.hero {
-		--hero-gradient-dark: linear-gradient(165deg, #3d1609 0%, #27100a 34%, #160c09 68%, #0a0706 100%);
+		--hero-gradient-dark: linear-gradient(160deg, #56879a 0%, #4a7c8a 55%, #3f6c7a 100%);
 
 		position: relative;
 		display: grid;
@@ -77,7 +77,7 @@
 		/* Слой изображения лежит поверх градиента и перекрывает его, как только файл
 		   загрузился. Пока картинка грузится или недоступна, виден тёмный градиент —
 		   белые надписи прозрачного хедера читаются на нём контрастно. */
-		background-color: #140c09;
+		background-color: #8a5738;
 		background-position: center;
 		background-size: cover;
 		background-repeat: no-repeat;
@@ -92,7 +92,14 @@
 		position: absolute;
 		inset: 0;
 		z-index: -1;
-		background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.5) 100%);
+		/* Тёмним теплым цветом, а не чистым чёрным: так картинка остаётся живой,
+		   а белые надписи хедера и hero читаются контрастно. */
+		background: linear-gradient(
+			180deg,
+			rgba(43, 22, 12, 0.55) 0%,
+			rgba(43, 22, 12, 0.18) 38%,
+			rgba(43, 22, 12, 0.55) 100%
+		);
 	}
 
 	.hero__content {

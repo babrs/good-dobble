@@ -12,6 +12,8 @@
 	 * @property {string} [titleAlt]
 	 * @property {string} title
 	 * @property {string} [subtitle]
+	 * @property {string} [tagline] - Короткий текст под заголовком
+	 * @property {{ label: string, href: string }} [action] - Кнопка призыва к действию
 	 * @property {Array<Object>} items - Пункты меню из buildSiteNav()
 	 * @property {'default'|'compact'} [size]
 	 */
@@ -23,9 +25,11 @@
 		titleAlt = '',
 		title,
 		subtitle = '',
+		tagline = '',
+		action = null,
 		items = [],
 		size = 'default'
 	} = $props();
 </script>
 
-<HeroBanner {backgroundImage} {titleImage} {titleAlt} {title} {subtitle} {size} />
+<HeroBanner {backgroundImage} {titleImage} {titleAlt} {title} {subtitle} {tagline} {action} {size} />

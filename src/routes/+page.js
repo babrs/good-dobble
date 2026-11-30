@@ -40,5 +40,7 @@ export function load() {
 		]
 	});
 
-	return { products, seo };
+	// Главная начинается с hero-блока с фоновым изображением: он сам даёт тёмную
+	// подложку под прозрачный хедер, поэтому отдельная плашка в layout не нужна.
+	return { products, seo, hasHero: true };
 }

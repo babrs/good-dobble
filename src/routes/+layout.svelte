@@ -56,9 +56,9 @@
 	:global(:root) {
 		/* Высота прозрачного хедера — по ней режется плашка и отступ контента. */
 		--header-height: 4.5rem;
-		/* Общий тёмный градиент-подложка: темнее основного фона сайта и акцента,
-		   поэтому белый текст хедера на нём читается контрастно. */
-		--gradient-dark: linear-gradient(165deg, #3d1609 0%, #27100a 34%, #160c09 68%, #0a0706 100%);
+		/* Общая тёплая градиент-подложка: тёмная настолько, чтобы белый текст хедера
+		   оставался контрастным (≥ 4.5:1), но в терракотовой гамме акцента сайта. */
+		--gradient-dark: linear-gradient(160deg, #56879a 0%, #4a7c8a 55%, #3f6c7a 100%);
 	}
 
 	.site {
@@ -75,7 +75,7 @@
 		right: 0;
 		left: 0;
 		height: var(--header-height);
-		background-color: #140c09;
+		background-color: #8a5738;
 		/* Пустое место под будущий фон страницы: `--plate-image`. */
 		background-image: var(--plate-image, none), var(--gradient-dark);
 		background-position: center, center;

@@ -1,8 +1,6 @@
 <script>
 	import { outsideClick, smartSticky } from '$lib/attachments';
 	import { Logo } from '$lib/components';
-	import { base } from '$app/paths';
-	import { page } from '$app/state';
 
 	/**
 	 * @typedef {Object} ContactLink
@@ -46,8 +44,6 @@
 	let isRevealed = $state(false);
 	let isSolid = $state(false);
 	let headerHeight = $state(72);
-
-	const currentPath = $derived(page.url.pathname);
 
 	function toggleMenu() {
 		menuOpen = !menuOpen;
@@ -254,27 +250,6 @@
 				>
 					{item.label}
 				</a>
-
-				{#if item.href?.includes('/baikal')}
-					<div class="app-header__subnav">
-						<a
-							class="app-header__sublink"
-							class:app-header__sublink_current={currentPath === `${base}/baikal/` || currentPath === `${base}/dobble`}
-							href="{base}/baikal/"
-							onclick={closeMenu}
-						>
-							Символы
-						</a>
-						<a
-							class="app-header__sublink"
-							class:app-header__sublink_current={currentPath.startsWith(`${base}/baikal/rules`)}
-							href="{base}/baikal/rules/"
-							onclick={closeMenu}
-						>
-							Правила
-						</a>
-					</div>
-				{/if}
 				{/if}
 			</div>
 		{/each}
@@ -678,30 +653,6 @@
 		.app-header__link_current {
 			background: var(--color-primary-glow);
 			color: var(--color-primary);
-		}
-
-		.app-header__subnav {
-			display: grid;
-			gap: 0.2rem;
-			padding-left: 1rem;
-			border-left: 2px solid var(--color-border);
-			margin-left: 0.5rem;
-		}
-
-		.app-header__sublink {
-			padding: 0.5rem 0.75rem;
-			border-radius: var(--radius-sm);
-			color: var(--color-text-muted);
-			font-size: var(--font-size-sm);
-			font-weight: 500;
-			text-decoration: none;
-			transition: color var(--duration-fast), background var(--duration-fast);
-		}
-
-		.app-header__sublink:hover,
-		.app-header__sublink_current {
-			color: var(--color-primary);
-			background: var(--color-primary-glow);
 		}
 	}
 </style>
