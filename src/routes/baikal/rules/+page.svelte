@@ -1,22 +1,15 @@
 <script>
 	import { base } from '$app/paths';
-	import { HeroBanner } from '$lib/components';;
 
 	let { data } = $props();
 	const rules = $derived(data.rules);
 </script>
 
-<svelte:head>
-	<title>{rules.title} | Babr Games</title>
-	<meta name="description" content={rules.description} />
-</svelte:head>
-
-<HeroBanner backgroundImage={rules.heroImage} title="Добрый Доббль" titleImage="{base}/images/dobble/baikal/title-baikal.webp" titleAlt="Добрый Доббль Байкал" subtitle="Добрый Доббль">
-	<nav class="hero-menu" aria-label="Разделы Доброго Доббля">
-		<a class="hero-menu__item" href="{base}/baikal/">Символы</a>
-		<a class="hero-menu__item hero-menu__item_active" href="{base}/baikal/rules/">Правила</a>
-	</nav>
-</HeroBanner>
+<header class="page-head container">
+	<p class="page-head__eyebrow">Добрый Доббль «Байкал»</p>
+	<h1 class="page-head__title">Правила игры</h1>
+	<p class="page-head__lead">Как играть в Добрый Доббль «Байкал»: цель, ход игры и четыре мини-игры.</p>
+</header>
 
 <section class="container section" aria-labelledby="rules-title">
 	<h2 class="section__title" id="rules-title">Как играть</h2>
@@ -89,6 +82,32 @@
 	}
 
 	.rule__text {
+		color: var(--color-text-muted);
+	}
+
+	.page-head {
+		display: grid;
+		gap: var(--space-sm);
+		padding-block: var(--space-xl) var(--space-md);
+		text-align: center;
+	}
+
+	.page-head__eyebrow {
+		color: var(--color-text-muted);
+		font-size: var(--font-size-sm);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.page-head__title {
+		font-family: var(--font-display);
+		font-size: clamp(2rem, 4vw, 3rem);
+		color: #0b3c5d;
+	}
+
+	.page-head__lead {
+		max-width: 60ch;
+		margin-inline: auto;
 		color: var(--color-text-muted);
 	}
 </style>

@@ -1,125 +1,112 @@
 <script>
 	import { base } from '$app/paths';
-	import { HeroBanner } from '$lib/components';
-	import { goodDobbleCatalog } from '$lib/content';
+	import { page } from '$app/state';
+	import { SiteHero, ProductCard, ProductPreviewModal } from '$lib/components';
+	import { buildSiteNav, markActive } from '$lib/content/siteNav/index.js';
 
-	const product = goodDobbleCatalog;
+	let { data } = $props();
 
-	/** Витрина: пока один товар, поэтому четыре одинаковые карточки Доббля. */
-	const cards = Array.from({ length: 4 }, (_, index) => ({ ...product, key: `${product.id}-${index + 1}` }));
+	const products = $derived(data.products);
+	const items = $derived(markActive(buildSiteNav(base), page.url.pathname, base));
 
-	/** Мозаика символов для обложки карточки. */
-	const mosaic = Array.from({ length: 9 }, (_, index) => `${base}/images/dobble/baikal/symbols/${index + 1}.webp`);
+	/** @type {number|null} */
+	let preview = $state(null);
+	const activeProduct = $derived(preview === null ? null : products[preview]);
 
-	const productHref = `${base}/${product.links.product}`;
-	const rulesHref = `${base}/${product.links.rules}`;
-	const symbolsHref = `${base}/${product.links.symbols}`;
+	/** @param {number} index */
+	function open(index) {
+		preview = index;
+	}
 
-	const price = (value) => `${value.toLocaleString('ru-RU')} ${product.currency}`;
+	function close() {
+		preview = null;
+	}
+
+	const steps = [
+		{
+			title: 'Раздайте карточки',
+			text: 'Каждому по одной карточке лицом вверх, остальные — в центр стола лицом вниз.'
+		},
+		{
+			title: 'Ищите общий символ',
+			text: 'На вашей карточке и на верхней карточке колоды всегда есть ровно один общий символ. Назовите его первым.'
+		},
+		{
+			title: 'Забирайте карточку',
+			text: 'Кто первым назвал символ — тот забирает карточку из центра и кладёт сверху своей.'
+		},
+		{
+			title: 'Побеждает самый быстрый',
+			text: 'Когда колода заканчивается, побеждает тот, у кого больше карточек. В правилах есть ещё четыре мини-игры.'
+		}
+	];
 </script>
 
-<svelte:head>
-	<title>Бабр Игры — настольные игры из Сибири</title>
-	<meta
-		name="description"
-		content="Добрый Доббль «Байкал» — настольная игра с настоящими байкальскими минералами в эпоксидной смоле. 57 символов Байкала, 2–8 игроков, 2500 ₽."
-	/>
-</svelte:head>
-
-<HeroBanner
+<SiteHero
 	backgroundImage="{base}/images/dobble/baikal/hero-baikal.webp"
-	title="Добрый Доббль"
 	titleImage="{base}/images/dobble/baikal/title-baikal.webp"
-	titleAlt="Добрый Доббль Байкал"
+	titleAlt="Добрый Доббль «Байкал» — настольная игра с минералами Байкала"
+	title="Добрый Доббль «Байкал»"
 	subtitle="Добрый Доббль"
->
-	<nav class="hero-menu" aria-label="Разделы сайта">
-		<a class="hero-menu__item hero-menu__item_active" href="#catalog">Каталог</a>
-		<a class="hero-menu__item" href={symbolsHref}>Символы</a>
-		<a class="hero-menu__item" href={rulesHref}>Правила</a>
-	</nav>
-</HeroBanner>
+	{items}
+/>
 
 <div class="storefront">
 	<section id="catalog" class="container section" aria-labelledby="catalog-title">
 		<header class="section__header">
 			<h2 class="section__title" id="catalog-title">Каталог</h2>
-			<p class="section__subtitle">Игры для компании и всей семьи</p>
+			<p class="section__subtitle">
+				Одна игра, четыре выпуска. Отличаются минералом, впаянным в эпоксидный слой крышки, — и характером.
+			</p>
 		</header>
 
 		<div class="product-grid">
-			{#each cards as card (card.key)}
-				<article class="product-card">
-					<a class="product-card__media" href={productHref} aria-label={card.name}>
-						<div class="product-card__mosaic">
-							{#each mosaic as image, index (image)}
-								<img
-									class="product-card__symbol"
-									src={image}
-									alt=""
-									aria-hidden="true"
-									loading="lazy"
-									decoding="async"
-									width="120"
-									height="120"
-									style:--i={index}
-								/>
-							{/each}
-						</div>
-						<span class="product-card__mineral">{card.mineral}</span>
-					</a>
-
-					<div class="product-card__content">
-						<h3 class="product-card__title">
-							<a class="product-card__title-link" href={productHref}>{card.name}</a>
-						</h3>
-						<p class="product-card__desc">{card.description}</p>
-
-						<div class="product-card__footer">
-							<span class="product-card__price">{price(card.price)}</span>
-							<a class="button button_primary button_sm" href={productHref}>Подробнее</a>
-						</div>
-
-						<a class="product-card__link" href={rulesHref}>Правила игры →</a>
-					</div>
-				</article>
+			{#each products as product, index (product.slug)}
+				<ProductCard {product} onopen={() => open(index)} />
 			{/each}
+		</div>
+
+		<p class="section__note">
+			Нажмите на карточку — откроется быстрый просмотр с фотографиями и ценой. Кнопка «Подробнее» ведёт на
+			страницу выпуска.
+		</p>
+	</section>
+
+	<section class="container section" aria-labelledby="about-title">
+		<div class="about">
+			<div class="about__text">
+				<h2 class="section__title" id="about-title">Печатаем на принтере, собираем руками</h2>
+				<p>
+					Крышки мы печатаем на принтере, а дальше начинается ручная работа: мастер вскрывает поверхность,
+					укладывает минерал, заливает эпоксидной смолой и шлифует до стеклянной гладкости. Поэтому банка
+					получается тяжёлой, тёплой и совсем не похожей на фабричную коробку.
+				</p>
+				<p>
+					Внутри — та же игра, что и в базовом «Байкале»: 55 карточек с 57 символами Байкала, пять мини-игр
+					и правила на русском языке. Собираем в Иркутске, отправляем по России.
+				</p>
+			</div>
+
+			<ol class="about__steps">
+				{#each steps as step, index (step.title)}
+					<li class="about__step">
+						<span class="about__step-number">{String(index + 1).padStart(2, '0')}</span>
+						<div>
+							<h3 class="about__step-title">{step.title}</h3>
+							<p class="about__step-text">{step.text}</p>
+						</div>
+					</li>
+				{/each}
+			</ol>
 		</div>
 	</section>
 </div>
 
+{#if activeProduct}
+	<ProductPreviewModal product={activeProduct} onclose={close} />
+{/if}
+
 <style>
-	.hero-menu {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		align-items: center;
-		gap: var(--space-lg);
-		margin-top: auto;
-		padding-top: var(--space-md);
-	}
-
-	.hero-menu__item {
-		display: inline-flex;
-		align-items: center;
-		color: rgba(255, 255, 255, 0.85);
-		font-family: var(--font-display);
-		font-size: var(--font-size-md);
-		font-weight: 400;
-		text-decoration: none;
-		padding-bottom: 4px;
-		border-bottom: 3px solid transparent;
-		transition:
-			color var(--duration-fast),
-			border-color var(--duration-fast);
-	}
-
-	.hero-menu__item:hover,
-	.hero-menu__item_active {
-		color: #fff;
-		border-bottom-color: #fff;
-	}
-
 	.storefront {
 		padding-bottom: var(--space-2xl);
 	}
@@ -143,142 +130,93 @@
 		font-weight: var(--font-weight-black);
 	}
 
-	.section__subtitle {
+	.section__subtitle,
+	.section__note {
 		margin: 0;
 		color: var(--color-text-muted);
 		font-size: var(--font-size-sm);
+		line-height: 1.6;
+	}
+
+	.section__note {
+		text-align: center;
+		max-width: 52ch;
+		margin-inline: auto;
 	}
 
 	.product-grid {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--space-lg);
+		align-items: stretch;
 	}
 
-	.product-card {
-		display: flex;
-		flex-direction: column;
-		overflow: hidden;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-xl);
-		background: var(--color-surface);
-		box-shadow: var(--shadow-sm);
-		transition:
-			transform var(--duration-normal),
-			box-shadow var(--duration-normal);
-	}
-
-	.product-card:hover {
-		transform: translateY(-4px);
-		box-shadow: var(--shadow-md);
-	}
-
-	.product-card__media {
-		position: relative;
-		display: block;
-		aspect-ratio: 1 / 1;
-		padding: var(--space-md);
-		background: var(--color-bg-alt);
-		border-bottom: 1px solid var(--color-border);
-		text-decoration: none;
-	}
-
-	.product-card__mosaic {
+	.about {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 0.4rem;
-		height: 100%;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--space-2xl);
+		align-items: start;
 	}
 
-	.product-card__symbol {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		border-radius: var(--radius-md);
-		background: var(--color-surface);
-		transition: transform var(--duration-normal);
+	.about__text {
+		display: grid;
+		gap: var(--space-md);
 	}
 
-	.product-card:hover .product-card__symbol {
-		transform: scale(1.03);
-	}
-
-	.product-card__mineral {
-		position: absolute;
-		right: var(--space-sm);
-		bottom: var(--space-sm);
-		padding: 0.25rem 0.6rem;
-		border-radius: var(--radius-pill);
-		background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-		color: var(--color-text-muted);
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.04em;
-		backdrop-filter: blur(6px);
-	}
-
-	.product-card__content {
-		display: flex;
-		flex-direction: column;
-		gap: var(--space-sm);
-		padding: var(--space-md);
-		height: 100%;
-	}
-
-	.product-card__title {
+	.about__text p {
 		margin: 0;
-		font-family: var(--font-display);
+		color: var(--color-text-muted);
 		font-size: var(--font-size-md);
-		font-weight: var(--font-weight-bold);
-		line-height: 1.2;
+		line-height: 1.65;
 	}
 
-	.product-card__title-link {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.product-card__title-link:hover {
-		color: var(--color-primary);
-	}
-
-	.product-card__desc {
+	.about__steps {
+		display: grid;
+		gap: var(--space-md);
 		margin: 0;
-		color: var(--color-text-muted);
-		font-size: var(--font-size-sm);
-		line-height: 1.5;
+		padding: 0;
+		list-style: none;
 	}
 
-	.product-card__footer {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-sm);
-		margin-top: auto;
-		padding-top: var(--space-sm);
+	.about__step {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: var(--space-md);
+		padding: var(--space-md);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
 	}
 
-	.product-card__price {
+	.about__step-number {
+		color: var(--color-primary);
 		font-family: var(--font-display);
 		font-size: var(--font-size-lg);
 		font-weight: var(--font-weight-black);
-		white-space: nowrap;
 	}
 
-	.product-card__link {
-		color: var(--color-primary);
-		font-size: var(--font-size-sm);
+	.about__step-title {
+		margin: 0 0 0.25rem;
+		font-family: var(--font-display);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-bold);
-		text-decoration: none;
 	}
 
-	.product-card__link:hover {
-		text-decoration: underline;
+	.about__step-text {
+		margin: 0;
+		color: var(--color-text-muted);
+		font-size: var(--font-size-sm);
+		line-height: 1.55;
 	}
 
 	@media (max-width: 1100px) {
 		.product-grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.about {
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space-lg);
 		}
 	}
 

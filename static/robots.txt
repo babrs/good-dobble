@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://babrs.github.io/good-dobble/sitemap.xml
