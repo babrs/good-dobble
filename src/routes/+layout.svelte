@@ -58,7 +58,7 @@
 		--header-height: 4.5rem;
 		/* Общая тёплая градиент-подложка: тёмная настолько, чтобы белый текст хедера
 		   оставался контрастным (≥ 4.5:1), но в терракотовой гамме акцента сайта. */
-		--gradient-dark: linear-gradient(160deg, #56879a 0%, #4a7c8a 55%, #3f6c7a 100%);
+		--gradient-dark: linear-gradient(160deg, #4f7b8d 0%, #45707f 55%, #39626f 100%);
 	}
 
 	.site {
@@ -75,7 +75,7 @@
 		right: 0;
 		left: 0;
 		height: var(--header-height);
-		background-color: #8a5738;
+		background-color: #45707f;
 		/* Пустое место под будущий фон страницы: `--plate-image`. */
 		background-image: var(--plate-image, none), var(--gradient-dark);
 		background-position: center, center;
