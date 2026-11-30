@@ -23,7 +23,7 @@
 <footer class="app-footer">
 	<div class="container app-footer__inner">
 		<div class="app-footer__brand">
-			<span class="app-footer__logo"><Logo size={26} /></span>
+			<span class="app-footer__logo"><Logo size={30} /></span>
 			<p class="app-footer__brand-text">
 				<span class="app-footer__title">{title}</span>
 				{#if tagline}
@@ -76,14 +76,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-xs);
-	}
-
-	.app-footer__brand {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-xs);
+		gap: var(--space-sm);
 	}
 
 	.app-footer__logo {
@@ -95,14 +88,14 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 1px;
+		gap: 2px;
 		margin: 0;
-		line-height: 1.2;
+		line-height: 1.15;
 	}
 
 	.app-footer__title {
 		font-family: var(--font-display);
-		font-size: var(--font-size-sm);
+		font-size: var(--font-size-md);
 		font-weight: var(--font-weight-bold);
 		letter-spacing: var(--tracking-display);
 	}
@@ -110,7 +103,7 @@
 	.app-footer__tagline {
 		display: block;
 		color: var(--color-text-muted);
-		font-size: var(--font-size-2xs);
+		font-size: var(--font-size-xs);
 		letter-spacing: 0.02em;
 	}
 
