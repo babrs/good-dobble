@@ -5,13 +5,45 @@ import { build, files, prerendered, version } from '$service-worker';
 const sw = /** @type {ServiceWorkerGlobalScope} */ (/** @type {unknown} */ (self));
 const CACHE = `good-dobble-${version}`;
 const BASE = self.location.pathname.split('/').slice(0, -1).join('/');
-const PAGES = ['', '/baikal/', '/baikal/rules/', '/product/dobble-baikal/'].map(
-	(path) => `${BASE}${path || '/'}`
-);
-const PRECACHE = [...build, ...files, ...prerendered, ...PAGES];
+
+/**
+ * Список для предзагрузки. `prerendered` уже содержит все статические страницы,
+ * собранные SvelteKit, поэтому вручную перечислять маршруты не нужно — раньше
+ * здесь был устаревший `/product/dobble-baikal/`, из-за которого падала вся установка.
+ */
+const PRECACHE = [...new Set([...build, ...files, ...prerendered])];
+
+/**
+ * Кладём в кэш по одному адресу: если какой-то файл отдал 404, остальные всё равно
+ * закэшируются, а service worker не сорвётся на `cache.addAll`.
+ * @param {Cache} cache
+ */
+async function precache(cache) {
+	await Promise.all(
+		PRECACHE.map(async (path) => {
+			const url = path.startsWith('http') ? path : `${BASE}${path}`;
+			try {
+				const request = new Request(url, { cache: 'reload' });
+				const cached = await cache.match(request, { ignoreSearch: true });
+				if (cached) return;
+				const response = await fetch(request);
+				if (response.ok) await cache.put(request, response);
+			} catch (err) {
+				sw.clients.matchAll().then((cs) => cs.forEach((c) => c.postMessage({ dbg: 'fail', url: String(url), err: String(err) })));
+			}
+		})
+	);
+	const keys = await cache.keys();
+	sw.clients.matchAll().then((cs) => cs.forEach((c) => c.postMessage({ dbg: 'done', count: PRECACHE.length, cached: keys.length })));
+}
 
 sw.addEventListener('install', (event) => {
-	event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+	event.waitUntil(
+		caches
+			.open(CACHE)
+			.then((cache) => precache(cache))
+			.then(() => sw.skipWaiting())
+	);
 });
 
 sw.addEventListener('activate', (event) => {
@@ -19,6 +51,7 @@ sw.addEventListener('activate', (event) => {
 		caches
 			.keys()
 			.then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+			.then(() => sw.clients.claim())
 	);
 });
 
