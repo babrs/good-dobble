@@ -77,12 +77,17 @@
 		right: 0;
 		left: 0;
 		height: var(--header-height);
-		background-color: #b8391a;
-		/* Пустое место под будущий фон страницы: `--plate-image`. */
-		background-image: var(--plate-image, none), var(--gradient-dark);
-		background-position: center, center;
-		background-size: cover, cover;
-		background-repeat: no-repeat, no-repeat;
+		background-color: #c8421b;
+		/* Пустое место под будущий фон страницы: `--plate-image`.
+		   Градиент: слева тёплый терракот (под белый логотип и название),
+		   к правому краю — светлые персиковые тона с мягким бликом. */
+		background-image:
+			var(--plate-image, none),
+			radial-gradient(120% 140% at 100% 0%, rgb(255 226 206 / 0.55) 0%, transparent 60%),
+			linear-gradient(100deg, #b8391a 0%, #c8421b 30%, #e26a3f 62%, #f29a72 85%, #f6b898 100%);
+		background-position: center, center, center;
+		background-size: cover, cover, cover;
+		background-repeat: no-repeat, no-repeat, no-repeat;
 		pointer-events: none;
 	}
 

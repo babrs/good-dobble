@@ -26,7 +26,7 @@
  * @property {Array<string>} features - Преимущества списком
  * @property {Array<{label: string, value: string}>} specs - Характеристики
  * @property {Array<string>} included - Комплектация
- * @property {Array<{src: string, alt: string}>} gallery - Кадры карусели
+ * @property {Array<{src: string, alt: string, caption: string}>} gallery - Кадры карусели: у каждого своя подпись
  * @property {string} cover - Обложка карточки
  * @property {Array<string>} keywords - Ключевые слова для поиска
  * @property {string} accent - Акцентный цвет выпуска
@@ -78,10 +78,10 @@ const baikalProducts = [
       'Краткий путеводитель по символам Байкала'
     ],
     gallery: [
-      { src: 'images/products/granatovyy-pesok/1.webp', alt: 'Банка «Байкал» с гранатовым песком в эпоксидной смоле' },
-      { src: 'images/products/granatovyy-pesok/2.webp', alt: 'Крупный план надписи «Байкал» на крышке с гранатом' },
-      { src: 'images/products/granatovyy-pesok/3.webp', alt: 'Слой смолы с крупинками граната и волнами' },
-      { src: 'images/products/granatovyy-pesok/4.webp', alt: 'Восемь банок коллекции «Байкал» на деревянном столе' }
+      { src: 'images/products/granatovyy-pesok/1.webp', alt: 'Банка «Байкал» с гранатовым песком в эпоксидной смоле', caption: 'Банка целиком: тёмно-бордовый гранат в прозрачной смоле' },
+      { src: 'images/products/granatovyy-pesok/2.webp', alt: 'Крупный план надписи «Байкал» на крышке с гранатом', caption: 'Крупный план: надпись «Байкал» и рельефные волны на крышке' },
+      { src: 'images/products/granatovyy-pesok/3.webp', alt: 'Слой смолы с крупинками граната и волнами', caption: 'Слой смолы крупно: видно, как зёрна граната лежат под волнами' },
+      { src: 'images/products/granatovyy-pesok/4.webp', alt: 'Восемь банок коллекции «Байкал» на деревянном столе', caption: 'Восемь банок коллекции: рисунок волн у каждой свой' }
     ],
     cover: 'images/products/granatovyy-pesok/cover.webp',
     keywords: [
@@ -135,10 +135,10 @@ const baikalProducts = [
       'Краткий путеводитель по символам Байкала'
     ],
     gallery: [
-      { src: 'images/products/baikalskiy-lazurit/1.webp', alt: 'Банка «Байкал» с байкальским лазуритом' },
-      { src: 'images/products/baikalskiy-lazurit/2.webp', alt: 'Надпись «Байкал» на синей смоле с лазуритом' },
-      { src: 'images/products/baikalskiy-lazurit/3.webp', alt: 'Золотистые вкрапления лазурита в прозрачном слое' },
-      { src: 'images/products/baikalskiy-lazurit/4.webp', alt: 'Синие банки коллекции «Байкал» на дереве' }
+      { src: 'images/products/baikalskiy-lazurit/1.webp', alt: 'Банка «Байкал» с байкальским лазуритом', caption: 'Синяя смола с лазуритом — цвет глубокой воды' },
+      { src: 'images/products/baikalskiy-lazurit/2.webp', alt: 'Надпись «Байкал» на синей смоле с лазуритом', caption: 'Надпись «Байкал» на синем слое с золотистыми вкраплениями' },
+      { src: 'images/products/baikalskiy-lazurit/3.webp', alt: 'Золотистые вкрапления лазурита в прозрачном слое', caption: 'Вкрапления лазурита в прозрачном верхнем слое' },
+      { src: 'images/products/baikalskiy-lazurit/4.webp', alt: 'Синие банки коллекции «Байкал» на дереве', caption: 'Банки коллекции на дереве: оттенок синего у каждой свой' }
     ],
     cover: 'images/products/baikalskiy-lazurit/cover.webp',
     keywords: [
@@ -192,10 +192,10 @@ const baikalProducts = [
       'Краткий путеводитель по символам Байкала'
     ],
     gallery: [
-      { src: 'images/products/nefrit/1.webp', alt: 'Банка «Байкал» с саянским нефритом' },
-      { src: 'images/products/nefrit/2.webp', alt: 'Зелёная крышка с надписью «Байкал» и волнами' },
-      { src: 'images/products/nefrit/3.webp', alt: 'Полупрозрачный слой нефрита в смоле' },
-      { src: 'images/products/nefrit/4.webp', alt: 'Зелёные банки коллекции «Байкал» на столе' }
+      { src: 'images/products/nefrit/1.webp', alt: 'Банка «Байкал» с саянским нефритом', caption: 'Банка «Байкал» с саянским нефритом в смоле' },
+      { src: 'images/products/nefrit/2.webp', alt: 'Зелёная крышка с надписью «Байкал» и волнами', caption: 'Зелёная крышка: надпись «Байкал» и волны' },
+      { src: 'images/products/nefrit/3.webp', alt: 'Полупрозрачный слой нефрита в смоле', caption: 'Полупрозрачный слой нефрита в смоле крупным планом' },
+      { src: 'images/products/nefrit/4.webp', alt: 'Зелёные банки коллекции «Байкал» на столе', caption: 'Зелёные банки коллекции в ряд на столе' }
     ],
     cover: 'images/products/nefrit/cover.webp',
     keywords: [
@@ -249,10 +249,10 @@ const baikalProducts = [
       'Краткий путеводитель по символам Байкала'
     ],
     gallery: [
-      { src: 'images/products/charoit/1.webp', alt: 'Банка «Байкал» с чароитом' },
-      { src: 'images/products/charoit/2.webp', alt: 'Сиреневые переливы чароита на крышке' },
-      { src: 'images/products/charoit/3.webp', alt: 'Вихревой узор смолы с чароитом' },
-      { src: 'images/products/charoit/4.webp', alt: 'Фиолетовые банки серии «Байкал» на столе' }
+      { src: 'images/products/charoit/1.webp', alt: 'Банка «Байкал» с чароитом', caption: 'Банка «Байкал» с чароитом в эпоксидной смоле' },
+      { src: 'images/products/charoit/2.webp', alt: 'Сиреневые переливы чароита на крышке', caption: 'Сиреневые переливы чароита на крышке' },
+      { src: 'images/products/charoit/3.webp', alt: 'Вихревой узор смолы с чароитом', caption: 'Вихревой узор смолы с чароитом' },
+      { src: 'images/products/charoit/4.webp', alt: 'Фиолетовые банки серии «Байкал» на столе', caption: 'Фиолетовые банки серии «Байкал» на столе' }
     ],
     cover: 'images/products/charoit/cover.webp',
     keywords: [

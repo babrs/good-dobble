@@ -294,11 +294,15 @@
 
 	.app-header :global(svg) {
 		color: #ffffff;
-		transition: color 350ms cubic-bezier(0.22, 1, 0.36, 1);
+		filter: drop-shadow(0 1px 2px rgb(58 12 0 / 0.32));
+		transition:
+			color 350ms cubic-bezier(0.22, 1, 0.36, 1),
+			filter 350ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.app-header:global([data-solid]) :global(svg) {
 		color: var(--color-primary);
+		filter: none;
 	}
 
 	.app-header:global([data-solid]) {
@@ -329,6 +333,12 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.1rem;
+		/* Мягкая тень: подложка шапки светлее к правому краю, белые надписи должны оставаться читаемыми. */
+		text-shadow: 0 1px 2px rgb(58 12 0 / 0.38);
+	}
+
+	.app-header:global([data-solid]) .app-header__titles {
+		text-shadow: none;
 	}
 
 	.app-header__title {
@@ -365,7 +375,12 @@
 		height: 2px;
 		border-radius: var(--radius-pill);
 		background: currentColor;
+		box-shadow: 0 1px 2px rgb(58 12 0 / 0.32);
 		transition: transform var(--duration-fast), opacity var(--duration-fast);
+	}
+
+	.app-header:global([data-solid]) .app-header__burger-line {
+		box-shadow: none;
 	}
 
 	.app-header__burger-line_open:nth-child(1) {

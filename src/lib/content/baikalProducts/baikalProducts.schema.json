@@ -18,7 +18,7 @@
     { "name": "features", "type": "string[]", "required": true, "description": "Преимущества списком" },
     { "name": "specs", "type": "{label,value}[]", "required": true, "description": "Характеристики" },
     { "name": "included", "type": "string[]", "required": true, "description": "Комплектация" },
-    { "name": "gallery", "type": "{src,alt}[]", "required": true, "description": "Кадры карусели фотографий" },
+    { "name": "gallery", "type": "{src,alt,caption}[]", "required": true, "description": "Кадры карусели: src, alt и уникальная подпись caption под каждым слайдом" },
     { "name": "cover", "type": "string", "required": true, "description": "Обложка карточки и модального окна" },
     { "name": "keywords", "type": "string[]", "required": true, "description": "Ключевые слова для поисковой выдачи" },
     { "name": "accent", "type": "string", "required": false, "description": "Акцентный цвет выпуска" }

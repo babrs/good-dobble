@@ -27,6 +27,9 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: var(--space-md);
 		list-style: none;
+		/* Глобальный стиль типографики даёт спискам отступ слева — здесь сетка должна стоять ровно по центру контейнера. */
+		padding: 0;
+		margin: 0;
 	}
 
 	@media (max-width: 1100px) {

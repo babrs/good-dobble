@@ -52,7 +52,8 @@
 	.section__header {
 		display: grid;
 		gap: var(--space-xs);
-		text-align: center;
+		justify-items: start;
+		text-align: left;
 	}
 
 	.section__title {
@@ -71,7 +72,7 @@
 
 	.section__subtitle {
 		max-width: 62ch;
-		margin-inline: auto;
+		margin: 0;
 		text-wrap: pretty;
 	}
 

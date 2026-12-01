@@ -44,19 +44,11 @@
 		<ProductGallery
 			hero
 			images={gallery}
-			caption="Крышка залита эпоксидной смолой с натуральным минералом — каждая партия уникальна"
 			label="Фотографии товара «{product.shortName}»"
 		/>
-
-		<ul class="product__trust">
-			<li class="product__trust-item">Ручная сборка в Иркутске</li>
-			<li class="product__trust-item">Отправка по России</li>
-			<li class="product__trust-item">Подарочная упаковка</li>
-		</ul>
 	</div>
 
 	<div class="product__info">
-		<p class="product__eyebrow">Настольная игра · {product.mineral}</p>
 		<h1 class="product__title" id="product-title">{product.name}</h1>
 		<p class="product__tagline">{product.tagline}</p>
 		<p class="product__lead">{product.lead}</p>
@@ -207,36 +199,9 @@
 		top: calc(var(--header-height, 72px) + var(--space-md));
 	}
 
-	.product__trust {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.4rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.product__trust-item {
-		padding: 0.25rem 0.65rem;
-		border: 1px solid var(--color-border);
-		border-radius: var(--radius-pill);
-		color: var(--color-text-muted);
-		font-size: var(--font-size-xs);
-	}
-
 	.product__info {
 		display: grid;
 		gap: var(--space-md);
-	}
-
-	.product__eyebrow {
-		margin: 0;
-		color: var(--color-primary);
-		font-size: var(--font-size-xs);
-		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 	}
 
 	.product__title {
@@ -476,11 +441,11 @@
 	.order__inner {
 		display: grid;
 		gap: var(--space-md);
-		justify-items: center;
+		justify-items: start;
 		padding: var(--space-xl);
 		border-radius: var(--radius-xl);
 		background: var(--color-bg-alt);
-		text-align: center;
+		text-align: left;
 	}
 
 	.order__text {
@@ -494,7 +459,7 @@
 	.order__actions {
 		display: flex;
 		flex-wrap: wrap;
-		justify-content: center;
+		justify-content: flex-start;
 		gap: var(--space-sm);
 	}
 
