@@ -76,9 +76,9 @@
 		color: inherit;
 		text-decoration: none;
 		transition:
-			transform var(--duration-normal),
-			box-shadow var(--duration-normal),
-			border-color var(--duration-normal);
+			transform var(--duration-base, 240ms),
+			box-shadow var(--duration-base, 240ms),
+			border-color var(--duration-base, 240ms);
 	}
 
 	.product-card:hover,

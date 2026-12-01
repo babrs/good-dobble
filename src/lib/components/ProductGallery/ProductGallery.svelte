@@ -238,11 +238,16 @@
 	@media (max-width: 767px) {
 		.gallery_hero {
 			position: relative;
-			display: block;
+			/* Фото и миниатюры живут в одной grid-ячейке: миниатюры ложатся поверх кадра,
+			   а подпись остаётся в собственной строке и не перекрывается. */
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
 		}
 
 		/* Главное фото на всю ширину, пропорция 3:4 — без обрезки под экран. */
 		.gallery_hero .gallery__stage {
+			grid-area: 1 / 1;
 			border: 0;
 			border-radius: 0;
 			background: var(--color-text);
@@ -268,16 +273,18 @@
 			pointer-events: none;
 		}
 
-		/* Миниатюры прямо поверх фото, без подложки — только тень для читаемости. */
+		/* Миниатюры прижаты к низу кадра (та же grid-ячейка), без подложки — только тень. */
 		.gallery_hero .gallery__thumbs {
-			position: absolute;
-			right: var(--page-pad, 1rem);
-			bottom: var(--space-md);
-			left: var(--page-pad, 1rem);
+			grid-area: 1 / 1;
+			align-self: end;
+			justify-self: center;
 			z-index: 2;
+			width: 100%;
+			max-width: 100%;
+			margin-block-end: var(--space-md);
+			padding-inline: var(--page-pad, 1rem);
 			grid-template-columns: repeat(4, minmax(0, 3.25rem));
 			justify-content: center;
-			padding: 0;
 			border: 0;
 			background: none;
 			backdrop-filter: none;
@@ -295,6 +302,16 @@
 
 		.gallery_hero .gallery__thumb_active {
 			box-shadow: 0 0 0 2px #fff;
+		}
+
+		/* Подпись под кадром: своя строка, воздух по краям, читаемый размер. */
+		.gallery_hero .gallery__caption {
+			grid-area: 2 / 1;
+			padding: var(--space-sm) var(--page-pad, 1rem) 0;
+			color: var(--color-text-muted);
+			font-size: var(--font-size-sm);
+			line-height: 1.45;
+			text-align: center;
 		}
 
 		.gallery_hero .gallery__nav {
