@@ -13,7 +13,11 @@
 	const email = $derived(contacts.links.find((link) => link.label === 'Почта'));
 
 	const gallery = $derived(
-		product.gallery.map((image) => ({ src: `${base}/${image.src}`, alt: image.alt }))
+		product.gallery.map((image) => ({
+			src: `${base}/${image.src}`,
+			alt: image.alt,
+			caption: image.caption ?? ''
+		}))
 	);
 
 	const relatedItems = $derived(
