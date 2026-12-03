@@ -14,7 +14,7 @@
 </script>
 
 <svelte:head>
-	<title>{heading} | Бабр Игры</title>
+	<title>{heading} | Добрый Доббль</title>
 	<meta name="robots" content="noindex, follow" />
 </svelte:head>
 

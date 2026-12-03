@@ -4,7 +4,7 @@
  */
 
 export const SITE = {
-  name: 'Бабр Игры',
+  name: 'Добрый Доббль',
   game: 'Добрый Доббль «Байкал»',
   url: 'https://babrs.github.io',
   base: '/good-dobble',

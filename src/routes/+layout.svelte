@@ -7,7 +7,7 @@
 
 	let { children } = $props();
 
-	const brand = 'Бабр Игры';
+	const brand = 'Добрый Доббль';
 	const tagline = 'настолки из сибири';
 
 	const path = $derived(page.url.pathname);
@@ -21,7 +21,9 @@
 
 <svelte:head>
 	<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml" />
-	<meta name="theme-color" content="#0b3c5d" />
+	<link rel="apple-touch-icon" href="{base}/apple-touch-icon.png" />
+	<link rel="mask-icon" href="{base}/favicon.svg" color="#FF4400" />
+	<meta name="theme-color" content="#FF4400" />
 	<meta name="robots" content="index, follow" />
 </svelte:head>
 

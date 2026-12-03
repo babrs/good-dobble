@@ -23,7 +23,7 @@ export function load({ params }) {
 	const related = baikalProducts.filter((item) => item.slug !== product.slug).slice(0, 3);
 
 	const seo = buildSeo({
-		title: `${product.name} — купить за ${product.price} ₽ | Бабр Игры`,
+		title: `${product.name} — купить за ${product.price} ₽ | Добрый Доббль`,
 		description: `${product.lead} Цена ${product.price} ₽, ручная сборка в Иркутске, доставка по России.`,
 		keywords: [...product.keywords, `купить ${product.shortName.toLowerCase()}`, 'добрый доббль байкал цена'],
 		path: `/product/${product.slug}/`,
