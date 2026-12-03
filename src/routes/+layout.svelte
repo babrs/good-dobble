@@ -22,8 +22,8 @@
 <svelte:head>
 	<link rel="icon" href="{base}/favicon.svg" type="image/svg+xml" />
 	<link rel="apple-touch-icon" href="{base}/apple-touch-icon.png" />
-	<link rel="mask-icon" href="{base}/favicon.svg" color="#FF4400" />
-	<meta name="theme-color" content="#FF4400" />
+	<link rel="mask-icon" href="{base}/favicon.svg" color="#FF4800" />
+	<meta name="theme-color" content="#FF4800" />
 	<meta name="robots" content="index, follow" />
 </svelte:head>
 
