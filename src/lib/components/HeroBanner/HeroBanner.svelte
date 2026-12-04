@@ -33,20 +33,28 @@
 
 	// Фон задаём прямо в inline-стиле: url() в CSS-переменной резолвится от файла стилей,
 	// из-за чего относительный путь к картинке уходил в 404 (/_app/immutable/assets/...).
-
+	const heroBackground = $derived(
+		backgroundImage
+			? `url("${backgroundImage}"), var(--gradient-dark, var(--hero-gradient-dark))`
+			: 'var(--gradient-dark, var(--hero-gradient-dark))'
+	);
 </script>
 
 <section
 	class="hero"
 	class:hero_compact={size === 'compact'}
 	aria-labelledby="hero-title"
+	style:background-image={heroBackground}
 >
-	<img class="hero__banner" src={backgroundImage} alt="" title=""/>
 	<div class="hero__overlay"></div>
 	<div class="hero__content">
 		{#if titleImage}
-		<img class="hero__image" src={titleImage} alt={titleAlt} />
-		<h2 class="hero__subtitle">{subtitle}</h2>
+			<div class="hero__image-wrapper">
+				<img class="hero__image" src={titleImage} alt={titleAlt} />
+				{#if subtitle}
+					<h2 class="hero__subtitle">{subtitle}</h2>
+				{/if}
+			</div>
 		{/if}
 		<h1 id="hero-title" class="hero__title" class:u-visually-hidden={Boolean(titleImage)}>{title}</h1>
 		{#if tagline}
@@ -64,6 +72,14 @@
 		--hero-gradient-dark: linear-gradient(160deg, #c8421b 0%, #b8391a 60%, #a83616 100%);
 
 		position: relative;
+		display: grid;
+		/* Высота hero задаётся здесь и только здесь: ровно 70% высоты экрана,
+		   чтобы под ним сразу было видно начало тела страницы. */
+		height: 70vh;
+		min-height: 24rem;
+		/* Слой изображения лежит поверх градиента и перекрывает его, как только файл
+		   загрузился. Пока картинка грузится или недоступна, виден тёмный градиент —
+		   белые надписи прозрачного хедера читаются на нём контрастно. */
 		background-color: #b8391a;
 		background-position: center;
 		background-size: cover;
@@ -72,21 +88,14 @@
 	}
 
 	.hero_compact {
-		min-height: min(46vh, 420px);
-	}
-
-	.hero__banner {
-		position: relative;
-		background: var(--gradient-dark, var(--hero-gradient-dark));
-		
+		height: 46vh;
+		min-height: 18rem;
 	}
 
 	.hero__overlay {
 		position: absolute;
 		inset: 0;
-		/* z-index: 1; */
-		top: 0;
-		left: 0;
+		z-index: -1;
 		/* Тёмним теплым цветом, а не чистым чёрным: так картинка остаётся живой,
 		   а белые надписи хедера и hero читаются контрастно. */
 		background: linear-gradient(
@@ -98,14 +107,13 @@
 	}
 
 	.hero__content {
-		position: absolute;
-		inset: 0;
 		display: flex;
 		flex-direction: column;
-		justify-content: center;
+		justify-content: flex-end;
 		align-items: center;
-		gap: var(--space-md);
-		padding: calc(var(--space-xl) + 2rem) var(--space-md) var(--space-xl);
+		gap: var(--space-sm);
+		min-height: 0;
+		padding: var(--space-lg) var(--space-md) var(--space-lg);
 		text-align: center;
 	}
 
@@ -117,8 +125,12 @@
 	}
 
 	.hero__image {
-		width: min(90vw, 560px);
-		height: auto;
+		/* Высота картинки-логотипа привязана к высоте экрана: так hero остаётся
+		   ровно 70vh на любом мониторе и не «разъезжается» вниз. */
+		height: clamp(88px, 17vh, 190px);
+		width: auto;
+		max-width: min(90vw, 620px);
+		object-fit: contain;
 	}
 
 	.hero__subtitle {

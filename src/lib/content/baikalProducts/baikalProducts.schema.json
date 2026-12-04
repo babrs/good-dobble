@@ -1,26 +1,126 @@
 {
   "name": "BaikalProduct",
   "type": "content",
-  "description": "Выпуск игры «Добрый Доббль «Байкал»»: отличается минералом в эпоксидном слое, названием, описанием и ценой. Используется в каталоге на главной, в модальном предпросмотре и на странице товара.",
+  "description": "Выпуск игры «Добрый Доббль «Байкал»»: уникальный экземпляр ручной работы (1 шт. в наличии), отличается минералом в эпоксидном слое, названием, описанием и ценой. Используется в каталоге на главной и на странице товара.",
   "fields": [
-    { "name": "slug", "type": "string", "required": true, "description": "Идентификатор и адрес страницы товара (/product/{slug}/)" },
-    { "name": "name", "type": "string", "required": true, "description": "Полное название товара" },
-    { "name": "shortName", "type": "string", "required": true, "description": "Короткое название выпуска (минерал)" },
-    { "name": "mineral", "type": "string", "required": true, "description": "Минерал, впаянный в смолу" },
-    { "name": "price", "type": "number", "required": true, "description": "Цена в рублях" },
-    { "name": "currency", "type": "string", "required": true, "defaultValue": "₽", "description": "Символ валюты" },
-    { "name": "badge", "type": "string", "required": false, "enum": ["hit", "new", "limited", null], "description": "Метка на карточке товара" },
-    { "name": "tagline", "type": "string", "required": true, "description": "Строка-подпись под названием" },
-    { "name": "description", "type": "string", "required": true, "description": "Короткое описание для карточки каталога" },
-    { "name": "lead", "type": "string", "required": true, "description": "Вводный абзац страницы товара и meta description" },
-    { "name": "story", "type": "string[]", "required": true, "description": "Абзацы подробного описания" },
-    { "name": "highlights", "type": "string[]", "required": true, "description": "Акценты для модального предпросмотра" },
-    { "name": "features", "type": "string[]", "required": true, "description": "Преимущества списком" },
-    { "name": "specs", "type": "{label,value}[]", "required": true, "description": "Характеристики" },
-    { "name": "included", "type": "string[]", "required": true, "description": "Комплектация" },
-    { "name": "gallery", "type": "{src,alt,caption}[]", "required": true, "description": "Кадры карусели: src, alt и уникальная подпись caption под каждым слайдом" },
-    { "name": "cover", "type": "string", "required": true, "description": "Обложка карточки и модального окна" },
-    { "name": "keywords", "type": "string[]", "required": true, "description": "Ключевые слова для поисковой выдачи" },
-    { "name": "accent", "type": "string", "required": false, "description": "Акцентный цвет выпуска" }
+    {
+      "name": "slug",
+      "type": "string",
+      "required": true,
+      "description": "Идентификатор и адрес страницы товара (/product/{slug}/)"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "required": true,
+      "description": "Полное название товара"
+    },
+    {
+      "name": "shortName",
+      "type": "string",
+      "required": true,
+      "description": "Короткое название выпуска (минерал)"
+    },
+    {
+      "name": "mineral",
+      "type": "string",
+      "required": true,
+      "description": "Минерал, впаянный в смолу"
+    },
+    {
+      "name": "price",
+      "type": "number",
+      "required": true,
+      "description": "Цена в рублях"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "required": true,
+      "defaultValue": "₽",
+      "description": "Символ валюты"
+    },
+    {
+      "name": "badge",
+      "type": "string",
+      "required": false,
+      "enum": [
+        "inStock",
+        null
+      ],
+      "description": "Метка на карточке товара (inStock — «В наличии · 1 шт.»)"
+    },
+    {
+      "name": "tagline",
+      "type": "string",
+      "required": true,
+      "description": "Строка-подпись под названием"
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "required": true,
+      "description": "Короткое описание для карточки каталога"
+    },
+    {
+      "name": "lead",
+      "type": "string",
+      "required": true,
+      "description": "Вводный абзац страницы товара и meta description"
+    },
+    {
+      "name": "story",
+      "type": "string[]",
+      "required": true,
+      "description": "Абзацы подробного описания"
+    },
+    {
+      "name": "features",
+      "type": "string[]",
+      "required": true,
+      "description": "Преимущества списком"
+    },
+    {
+      "name": "specs",
+      "type": "{label,value}[]",
+      "required": true,
+      "description": "Характеристики"
+    },
+    {
+      "name": "included",
+      "type": "string[]",
+      "required": true,
+      "description": "Комплектация"
+    },
+    {
+      "name": "gallery",
+      "type": "{src,alt,caption}[]",
+      "required": true,
+      "description": "Кадры карусели: src, alt и уникальная подпись caption под каждым слайдом"
+    },
+    {
+      "name": "cover",
+      "type": "string",
+      "required": true,
+      "description": "Обложка карточки и модального окна"
+    },
+    {
+      "name": "keywords",
+      "type": "string[]",
+      "required": true,
+      "description": "Ключевые слова для поисковой выдачи"
+    },
+    {
+      "name": "accent",
+      "type": "string",
+      "required": false,
+      "description": "Акцентный цвет выпуска"
+    },
+    {
+      "name": "seo",
+      "type": "{title,description}",
+      "required": false,
+      "description": "Заголовок и описание для поисковых систем"
+    }
   ]
 }
