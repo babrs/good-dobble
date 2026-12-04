@@ -1,5 +1,5 @@
 <script>
-	import { CardGrid } from '$lib/components';
+	import { CardGrid, WashBackdrop } from '$lib/components';
 	import SymbolPreview from './__components/SymbolPreview/index.js';
 	import SymbolModal from './__components/SymbolModal/index.js';
 
@@ -28,6 +28,8 @@
 </script>
 
 <section class="container section" aria-labelledby="symbols-title">
+	<WashBackdrop opacity={0.9} />
+
 	<div class="section__head">
 		<h1 class="section__title" id="symbols-title">Символы игры</h1>
 		<p class="section__lead">

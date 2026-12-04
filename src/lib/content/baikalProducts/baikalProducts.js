@@ -84,6 +84,16 @@ const baikalProducts = [
         src: 'images/products/granatovyy-pesok/3.webp',
         alt: 'Игровой процесс Добрый Доббль Байкал',
         caption: 'Динамичная игра для всей семьи и компании'
+      },
+      {
+        src: 'images/dobble/baikal/box-contents.webp',
+        alt: 'Комплект игры Добрый Доббль Байкал: банка с эпоксидной крышкой и колода круглых карточек',
+        caption: 'Что внутри: банка, колода из 55 карточек и правила в комплекте'
+      },
+      {
+        src: 'images/dobble/baikal/set-trio.webp',
+        alt: 'Крышка с минералами, колода карточек и инструкция игры Добрый Доббль Байкал',
+        caption: 'Крышка, колода и инструкция — всё, что нужно для игры'
       }
     ],
     cover: 'images/products/tins/tin-1.webp',
@@ -151,6 +161,16 @@ const baikalProducts = [
         src: 'images/products/charoit/3.webp',
         alt: 'Игровой процесс Добрый Доббль Байкал',
         caption: 'Увлекательная игра для вечеров в кругу друзей'
+      },
+      {
+        src: 'images/dobble/baikal/box-contents.webp',
+        alt: 'Комплект игры Добрый Доббль Байкал: банка с эпоксидной крышкой и колода круглых карточек',
+        caption: 'Что внутри: банка, колода из 55 карточек и правила в комплекте'
+      },
+      {
+        src: 'images/dobble/baikal/set-trio.webp',
+        alt: 'Крышка с минералами, колода карточек и инструкция игры Добрый Доббль Байкал',
+        caption: 'Крышка, колода и инструкция — всё, что нужно для игры'
       }
     ],
     cover: 'images/products/tins/tin-2.webp',
@@ -218,6 +238,16 @@ const baikalProducts = [
         src: 'images/products/nefrit/3.webp',
         alt: 'Игровой процесс Добрый Доббль Байкал',
         caption: 'Отличный подарок для любителей путешествий'
+      },
+      {
+        src: 'images/dobble/baikal/box-contents.webp',
+        alt: 'Комплект игры Добрый Доббль Байкал: банка с эпоксидной крышкой и колода круглых карточек',
+        caption: 'Что внутри: банка, колода из 55 карточек и правила в комплекте'
+      },
+      {
+        src: 'images/dobble/baikal/set-trio.webp',
+        alt: 'Крышка с минералами, колода карточек и инструкция игры Добрый Доббль Байкал',
+        caption: 'Крышка, колода и инструкция — всё, что нужно для игры'
       }
     ],
     cover: 'images/products/tins/tin-3.webp',
@@ -285,6 +315,16 @@ const baikalProducts = [
         src: 'images/products/baikalskiy-lazurit/3.webp',
         alt: 'Игровой процесс Добрый Доббль Байкал',
         caption: 'Увлекательное состязание для всей семьи'
+      },
+      {
+        src: 'images/dobble/baikal/box-contents.webp',
+        alt: 'Комплект игры Добрый Доббль Байкал: банка с эпоксидной крышкой и колода круглых карточек',
+        caption: 'Что внутри: банка, колода из 55 карточек и правила в комплекте'
+      },
+      {
+        src: 'images/dobble/baikal/set-trio.webp',
+        alt: 'Крышка с минералами, колода карточек и инструкция игры Добрый Доббль Байкал',
+        caption: 'Крышка, колода и инструкция — всё, что нужно для игры'
       }
     ],
     cover: 'images/products/tins/tin-4.webp',

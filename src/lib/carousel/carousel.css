@@ -1,0 +1,128 @@
+/*
+ * Общий вид карусели карточек: центрирующий снап, плавный прогресс `--t`,
+ * полупрозрачные стрелки. Механика — в `carousel.js`.
+ * Стили глобальные: их используют и карусель на главной, и «другие выпуски»
+ * на страницах товаров, поэтому вёрстка карточки остаётся у самого компонента.
+ */
+
+/* Регистрируем прогресс как число: тогда CSS умеет его анимировать,
+   и масштаб карточки перестраивается между кадрами плавно. */
+@property --t {
+	syntax: "<number>";
+	inherits: false;
+	initial-value: 0;
+}
+
+.carousel {
+	position: relative;
+	/* Не даём длинной ленте распирать родительскую сетку по min-content. */
+	min-width: 0;
+}
+
+/* Горизонтальная лента со снапом: карточка в центре, соседние — по краям. */
+.carousel__track {
+	min-width: 0;
+	/* Ширина карточки в абсолютных единицах: процентный flex-basis считается
+	   от content-box ленты и не совпадает с отступом центрирования. */
+	--slide-width: min(62vw, 15.5rem);
+	--slide-gap: 0.75rem;
+	--slide-opacity-min: 0.55;
+	--slide-scale-min: 0.9;
+	display: flex;
+	gap: var(--slide-gap);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	scrollbar-width: none;
+	overscroll-behavior-x: contain;
+	-webkit-overflow-scrolling: touch;
+	/* Боковые отступы = половина свободного места, поэтому крайние карточки
+	   встают в центр. */
+	padding-inline: calc(50% - var(--slide-width) / 2);
+	padding-block: 0.4rem 1rem;
+}
+
+.carousel__track::-webkit-scrollbar {
+	display: none;
+}
+
+.carousel__track:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 4px;
+	border-radius: var(--radius-card);
+}
+
+.carousel__slide {
+	/* 1 — карточка в центре, 0 — ушла на край. Значение пишет скрипт. */
+	--t: 0;
+	display: flex;
+	flex: 0 0 var(--slide-width);
+	scroll-snap-align: center;
+	min-width: 0;
+	opacity: calc(var(--slide-opacity-min) + (1 - var(--slide-opacity-min)) * var(--t));
+	transform: scale(calc(var(--slide-scale-min) + (1 - var(--slide-scale-min)) * var(--t)));
+	transform-origin: center center;
+	will-change: transform, opacity;
+	/* Непрерывные значения `--t` сглаживаем переходом: даже если снап докидывает
+	   позицию за один кадр, карточка доезжает до нужного масштаба анимацией. */
+	transition: --t var(--duration-fast, 160ms) linear;
+}
+
+.carousel__slide > * {
+	width: 100%;
+}
+
+/* Стрелки — как в галерее товара: без подложки, полупрозрачные.
+   На телефоне не нужны. */
+.carousel__nav {
+	display: none;
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	color: var(--color-text);
+	opacity: 0.4;
+	cursor: pointer;
+	transform: translateY(-50%);
+	transition: opacity var(--duration-fast, 160ms);
+}
+
+.carousel__nav svg {
+	width: 2rem;
+	height: 2rem;
+}
+
+.carousel__nav:hover:not(:disabled) {
+	opacity: 0.85;
+}
+
+.carousel__nav:disabled {
+	opacity: 0.15;
+	cursor: default;
+}
+
+.carousel__nav_prev {
+	left: -0.5rem;
+}
+
+.carousel__nav_next {
+	right: -0.5rem;
+}
+
+/* Уважаем настройку «меньше движения»: карточки просто не масштабируются. */
+@media (prefers-reduced-motion: reduce) {
+	.carousel__track {
+		scroll-behavior: auto;
+	}
+
+	.carousel__slide {
+		opacity: 1;
+		transform: none;
+	}
+}

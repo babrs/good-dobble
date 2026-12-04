@@ -23,6 +23,8 @@
 
 <style>
 	.section {
+		position: relative;
+		isolation: isolate;
 		display: grid;
 		gap: var(--space-lg);
 		padding-block: var(--space-xl) var(--space-xl);
@@ -68,7 +70,9 @@
 		padding: var(--space-lg);
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-lg);
-		background: var(--color-surface);
+		/* Полупрозрачная карточка: акварельный тайл мягко просвечивает из-под неё. */
+		background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+		backdrop-filter: blur(2px);
 	}
 
 	.rule__title {
