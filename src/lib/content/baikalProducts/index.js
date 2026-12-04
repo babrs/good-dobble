@@ -1,6 +1,5 @@
 export {
   default,
-  productBadges,
   getBaikalProduct,
   formatPrice,
   productHref,

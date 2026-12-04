@@ -4,7 +4,6 @@ export { default as dobbleBaikalRules } from './dobbleBaikalRules/index.js';
 export { default as gamesRegistry } from './gamesRegistry/index.js';
 export {
 	default as baikalProducts,
-	productBadges,
 	getBaikalProduct,
 	formatPrice,
 	productHref,

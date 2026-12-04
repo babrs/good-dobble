@@ -1,6 +1,6 @@
 <script>
 	import { base } from '$app/paths';
-	import { formatPrice, productBadges } from '$lib/content/baikalProducts/index.js';
+	import { formatPrice } from '$lib/content/baikalProducts/index.js';
 	import { contacts } from '$lib/content/index.js';
 
 	/**
@@ -16,13 +16,13 @@
 
 	const href = $derived(`${base}/product/${product.slug}/`);
 	const price = $derived(formatPrice(product));
-	const badgeText = $derived(product.badge ? productBadges[product.badge] : '');
 
 	const telegram = $derived(contacts.links.find((link) => link.label === 'Telegram'));
 	const orderText = $derived(
 		`Здравствуйте! Хочу заказать баночку «${product.name}» (${price}).`
 	);
 	const telegramOrder = $derived(telegram ? `${telegram.href}?text=${encodeURIComponent(orderText)}` : '#');
+	const imageAlt = $derived(product.gallery[0]?.alt ?? product.name);
 </script>
 
 <div class="product-card" style:--card-accent={product.accent}>
@@ -31,15 +31,12 @@
 			<img
 				class="product-card__image"
 				src="{base}/{product.cover}"
-				alt={product.gallery[0].alt}
+				alt={imageAlt}
 				loading="lazy"
 				decoding="async"
-				width="900"
+				width="1200"
 				height="1200"
 			/>
-			{#if badgeText}
-				<span class="product-card__badge">{badgeText}</span>
-			{/if}
 		</span>
 	</a>
 
@@ -52,7 +49,6 @@
 	</div>
 
 	<div class="product-card__footer">
-		<span class="product-card__price">{price}</span>
 		<a class="button button_primary product-card__btn" href={telegramOrder} target="_blank" rel="noopener noreferrer">
 			Хочу эту!
 		</a>
@@ -81,29 +77,29 @@
 		box-shadow: var(--shadow-md);
 	}
 
-	/* ---- Фото ---- */
+	/* ---- Фото: от края до края, без зазоров ---- */
 	.product-card__media-link {
 		display: block;
 		text-decoration: none;
+		/* Убираем скругление у верхних углов картинки — карточка сама обрезает её. */
+		border-radius: var(--radius-card) var(--radius-card) 0 0;
+		overflow: hidden;
 	}
 
 	.product-card__media {
 		position: relative;
 		display: block;
-		overflow: hidden;
-		aspect-ratio: 3 / 4;
-		background: #fcfcfc;
-		padding: 1rem;
-		display: flex;
-		align-items: center;
-		justify-content: center;
+		line-height: 0;
+		aspect-ratio: 1 / 1;
+		background: #f4f2ee;
 	}
 
 	.product-card__image {
 		display: block;
-		max-width: 100%;
-		max-height: 100%;
-		object-fit: contain;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center;
 		transition: transform var(--duration-slow, 320ms);
 	}
 
@@ -111,29 +107,12 @@
 		transform: scale(1.04);
 	}
 
-	.product-card__badge {
-		position: absolute;
-		top: 0.6rem;
-		left: 0.6rem;
-		padding: 0.25rem 0.55rem;
-		border-radius: var(--radius-sm, 0.35rem);
-		background: rgb(255 255 255 / 0.95);
-		color: var(--color-primary-strong);
-		font-size: 0.6875rem;
-		font-weight: var(--font-weight-bold);
-		letter-spacing: 0.06em;
-		line-height: 1.2;
-		text-transform: uppercase;
-		box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-		backdrop-filter: blur(4px);
-	}
-
 	/* ---- Текст ---- */
 	.product-card__body {
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
-		padding: var(--space-sm) var(--space-md) 0;
+		padding: var(--space-md) var(--space-md) 0;
 		flex: 1 1 auto;
 	}
 
@@ -176,27 +155,19 @@
 		overflow: hidden;
 	}
 
-	/* ---- Цена и кнопка ---- */
+	/* ---- Кнопка ---- */
 	.product-card__footer {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: var(--space-sm);
-		padding: var(--space-sm) var(--space-md) var(--space-md);
+		padding: var(--space-md);
 		margin-top: auto;
 	}
 
-	.product-card__price {
-		font-family: var(--font-display);
-		font-size: var(--font-size-lg);
-		font-weight: var(--font-weight-black);
-		line-height: 1;
-		white-space: nowrap;
-	}
-
 	.product-card__btn {
-		font-size: var(--font-size-xs);
-		padding: 0.5rem 1rem;
-		white-space: nowrap;
+		flex: 1 1 auto;
+		justify-content: center;
+		font-size: var(--font-size-sm);
+		padding: 0.6rem 1rem;
+		text-align: center;
 	}
 </style>

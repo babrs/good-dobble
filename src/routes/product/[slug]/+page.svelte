@@ -59,7 +59,7 @@
 
 		<div class="product__buy">
 			<span class="product__price">{price}</span>
-			<span class="product__stock">В наличии, ручная сборка</span>
+			<span class="product__stock">Ручная сборка</span>
 		</div>
 
 		<div class="product__actions">
