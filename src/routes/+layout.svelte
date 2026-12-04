@@ -8,7 +8,7 @@
 	let { children } = $props();
 
 	const brand = 'Добрый Доббль';
-	const tagline = 'настолки из сибири';
+	const tagline = 'настольная игра с берегов Байкал';
 
 	const path = $derived(page.url.pathname);
 	const navItems = $derived(markActive(buildSiteNav(base), path, base));
@@ -85,8 +85,8 @@
 		   к правому краю — светлые персиковые тона с мягким бликом. */
 		background-image:
 			var(--plate-image, none),
-			radial-gradient(120% 140% at 100% 0%, rgb(255 226 206 / 0.55) 0%, transparent 60%),
-			linear-gradient(100deg, #b8391a 0%, #c8421b 30%, #e26a3f 62%, #f29a72 85%, #f6b898 100%);
+			linear-gradient(105deg, #b8330e 0%, #d95221 55%, #e8722e 100%);
+
 		background-position: center, center, center;
 		background-size: cover, cover, cover;
 		background-repeat: no-repeat, no-repeat, no-repeat;

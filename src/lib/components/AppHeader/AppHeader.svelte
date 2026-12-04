@@ -111,7 +111,7 @@
 >
 	<div class="container app-header__inner">
 		<a class="app-header__brand" href={homeHref} onclick={closeMenu}>
-			<Logo />
+			<Logo badge/>
 			<div class="app-header__titles">
 				<span class="app-header__title">{brand}</span>
 				{#if tagline}<span class="app-header__tagline">{tagline}</span>{/if}
@@ -294,7 +294,7 @@
 
 	.app-header :global(svg) {
 		color: #ffffff;
-		filter: drop-shadow(0 1px 2px rgb(58 12 0 / 0.32));
+		/* filter: drop-shadow(0 1px 2px rgb(58 12 0 / 0.32)); */
 		transition:
 			color 350ms cubic-bezier(0.22, 1, 0.36, 1),
 			filter 350ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -334,11 +334,11 @@
 		flex-direction: column;
 		gap: 0.1rem;
 		/* Мягкая тень: подложка шапки светлее к правому краю, белые надписи должны оставаться читаемыми. */
-		text-shadow: 0 1px 2px rgb(58 12 0 / 0.38);
+		/* text-shadow: 0 1px 2px rgb(58 12 0 / 0.38); */
 	}
 
 	.app-header:global([data-solid]) .app-header__titles {
-		text-shadow: none;
+		/* text-shadow: none; */
 	}
 
 	.app-header__title {
@@ -375,7 +375,7 @@
 		height: 2px;
 		border-radius: var(--radius-pill);
 		background: currentColor;
-		box-shadow: 0 1px 2px rgb(58 12 0 / 0.32);
+		/* box-shadow: 0 1px 2px rgb(58 12 0 / 0.32); */
 		transition: transform var(--duration-fast), opacity var(--duration-fast);
 	}
 

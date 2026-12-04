@@ -39,6 +39,9 @@
 </div>
 
 <style>
+	:global(html) {
+  scroll-behavior: smooth;
+}
 	.storefront {
 		padding-bottom: var(--space-2xl);
 	}

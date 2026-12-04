@@ -33,28 +33,20 @@
 
 	// Фон задаём прямо в inline-стиле: url() в CSS-переменной резолвится от файла стилей,
 	// из-за чего относительный путь к картинке уходил в 404 (/_app/immutable/assets/...).
-	const heroBackground = $derived(
-		backgroundImage
-			? `url("${backgroundImage}"), var(--gradient-dark, var(--hero-gradient-dark))`
-			: 'var(--gradient-dark, var(--hero-gradient-dark))'
-	);
+
 </script>
 
 <section
 	class="hero"
 	class:hero_compact={size === 'compact'}
 	aria-labelledby="hero-title"
-	style:background-image={heroBackground}
 >
+	<img class="hero__banner" src={backgroundImage} alt="" title=""/>
 	<div class="hero__overlay"></div>
 	<div class="hero__content">
 		{#if titleImage}
-			<div class="hero__image-wrapper">
-				<img class="hero__image" src={titleImage} alt={titleAlt} />
-				{#if subtitle}
-					<h2 class="hero__subtitle">{subtitle}</h2>
-				{/if}
-			</div>
+		<img class="hero__image" src={titleImage} alt={titleAlt} />
+		<h2 class="hero__subtitle">{subtitle}</h2>
 		{/if}
 		<h1 id="hero-title" class="hero__title" class:u-visually-hidden={Boolean(titleImage)}>{title}</h1>
 		{#if tagline}
@@ -72,11 +64,6 @@
 		--hero-gradient-dark: linear-gradient(160deg, #c8421b 0%, #b8391a 60%, #a83616 100%);
 
 		position: relative;
-		display: grid;
-		min-height: min(70vh, 640px);
-		/* Слой изображения лежит поверх градиента и перекрывает его, как только файл
-		   загрузился. Пока картинка грузится или недоступна, виден тёмный градиент —
-		   белые надписи прозрачного хедера читаются на нём контрастно. */
 		background-color: #b8391a;
 		background-position: center;
 		background-size: cover;
@@ -88,10 +75,18 @@
 		min-height: min(46vh, 420px);
 	}
 
+	.hero__banner {
+		position: relative;
+		background: var(--gradient-dark, var(--hero-gradient-dark));
+		
+	}
+
 	.hero__overlay {
 		position: absolute;
 		inset: 0;
-		z-index: -1;
+		/* z-index: 1; */
+		top: 0;
+		left: 0;
 		/* Тёмним теплым цветом, а не чистым чёрным: так картинка остаётся живой,
 		   а белые надписи хедера и hero читаются контрастно. */
 		background: linear-gradient(
@@ -103,9 +98,11 @@
 	}
 
 	.hero__content {
+		position: absolute;
+		inset: 0;
 		display: flex;
 		flex-direction: column;
-		justify-content: flex-end;
+		justify-content: center;
 		align-items: center;
 		gap: var(--space-md);
 		padding: calc(var(--space-xl) + 2rem) var(--space-md) var(--space-xl);

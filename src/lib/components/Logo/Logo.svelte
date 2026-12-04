@@ -26,8 +26,7 @@
 		xmlns="http://www.w3.org/2000/svg"
 		aria-hidden="true"
 	>
-		<path d={SQUIRCLE} fill="currentColor" />
-		<path d={HEART} fill="#ffffff" />
+		<path d="{SQUIRCLE} {HEART}" fill="currentColor" />
 	</svg>
 {:else}
 	<svg

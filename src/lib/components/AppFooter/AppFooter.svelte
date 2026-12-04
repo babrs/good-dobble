@@ -28,7 +28,7 @@
 <footer class="app-footer">
 	<div class="container app-footer__inner">
 		<div class="app-footer__brand">
-			<span class="app-footer__logo"><Logo size={30} /></span>
+			<span class="app-footer__logo"><Logo size={30} badge/></span>
 			<p class="app-footer__brand-text">
 				<span class="app-footer__title">{title}</span>
 				{#if taglineLine}
@@ -63,7 +63,7 @@
 		flex-shrink: 0;
 		border-top: 1px solid var(--color-border);
 		background: var(--color-surface);
-		padding-block: var(--space-md);
+		padding-block: var(--space-lg);
 	}
 
 	.app-footer__inner {
@@ -139,7 +139,7 @@
 	/* Широкие экраны: подвал укладывается в одну строку и становится компактнее. */
 	@media (min-width: 768px) {
 		.app-footer {
-			padding-block: var(--space-sm);
+			padding-block: var(--space-md);
 		}
 
 		.app-footer__inner {
